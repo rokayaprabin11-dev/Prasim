@@ -9,7 +9,7 @@ import { home } from "@/content/home";
 export function AboutPreview() {
   const copy = home.about;
   return (
-    <section aria-labelledby="about-title" className="relative overflow-hidden py-16 lg:py-20">
+    <section aria-labelledby="about-title" className="relative overflow-hidden py-16 lg:py-20" data-reveal>
       <WaveLeft className="-left-10 top-10 h-[80%] w-32" />
       <Container className="relative grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
         <SmartImage

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
+import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { Star } from "lucide-react";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
@@ -13,16 +15,17 @@ import { TestimonialsPreview } from "@/components/testimonials/TestimonialsPrevi
 import { featuredProject, projects } from "@/content/projects";
 import { projectsPage } from "@/content/pages";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: projectsPage.meta.title,
   description: projectsPage.meta.description,
-  alternates: { canonical: "/projects" },
-};
+  path: "/projects",
+});
 
 export default function ProjectsPage() {
   const featured = featuredProject;
   return (
     <>
+      <BreadcrumbJsonLd items={[{ name: "Projects", path: "/projects" }]} />
       <PageHero {...projectsPage.hero} />
 
       <section aria-labelledby="all-projects-title" className="py-12 lg:py-16">

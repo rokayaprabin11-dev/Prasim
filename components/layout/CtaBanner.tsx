@@ -14,7 +14,7 @@ type Props = {
 // across the whole gradient; the mountains only darken it, never lighten.
 export function CtaBanner({ title, text, button, icon }: Props) {
   return (
-    <section aria-labelledby="cta-title" className="py-10 sm:py-12">
+    <section aria-labelledby="cta-title" className="py-10 sm:py-12" data-reveal>
       <Container>
         <div className="focus-light relative overflow-hidden rounded-3xl bg-linear-to-r from-cta-from to-cta-to px-6 py-8 text-white shadow-lg sm:px-10 lg:px-14">
           <Mountains />

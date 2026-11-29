@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
+import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight, SquareArrowOutUpRight } from "lucide-react";
@@ -23,11 +25,11 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
-  return {
+  return pageMetadata({
     title: `${project.title}: ${project.category} Case Study`,
     description: project.description,
-    alternates: { canonical: `/projects/${project.slug}` },
-  };
+    path: `/projects/${project.slug}`,
+  });
 }
 
 // Case study: challenge → what we built → result → stack → screenshots.
@@ -42,6 +44,12 @@ export default async function CaseStudyPage({ params }: PageProps<"/projects/[sl
 
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: caseStudy.breadcrumb, path: "/projects" },
+          { name: project.title, path: `/projects/${project.slug}` },
+        ]}
+      />
       <section aria-labelledby="page-title" className="bg-linear-to-b from-primary-50 to-page py-10 lg:py-14">
         <Container>
           <nav aria-label="Breadcrumb">

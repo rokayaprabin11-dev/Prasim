@@ -10,7 +10,7 @@ const icons = { rocket: Rocket, handshake: Handshake, shield: ShieldCheck, zap: 
 export function WhyChoose() {
   const copy = home.why;
   return (
-    <section aria-labelledby="why-title" className="py-6 lg:py-8">
+    <section aria-labelledby="why-title" className="py-6 lg:py-8" data-reveal>
       <Container>
         <div className="grid gap-8 rounded-3xl bg-primary-50 p-8 sm:p-10 lg:grid-cols-[1.2fr_4fr] lg:gap-0 lg:p-10">
           <div className="lg:pr-6">

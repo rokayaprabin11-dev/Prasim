@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
+import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { Suspense, type ReactNode } from "react";
 import { Clock, Handshake, Mail, MapPin, Phone, Plus, Send, Users, Zap } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -13,11 +15,11 @@ import { faqs } from "@/content/faqs";
 import { services } from "@/content/services";
 import { emailHref, phoneHref, site } from "@/content/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: contactPage.meta.title,
   description: contactPage.meta.description,
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+});
 
 function InfoCard({ icon: Icon, title, children }: { icon: LucideIcon; title: string; children: ReactNode }) {
   return (
@@ -44,6 +46,7 @@ export default function ContactPage() {
 
   return (
     <>
+      <BreadcrumbJsonLd items={[{ name: "Contact", path: "/contact" }]} />
       <PageHero {...contactPage.hero}>
         <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-4">
           <li className="flex items-center gap-3">

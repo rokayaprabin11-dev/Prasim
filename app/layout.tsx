@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { RevealObserver } from "@/components/layout/RevealObserver";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -20,7 +22,12 @@ export const metadata: Metadata = {
   },
   description:
     "Websites, custom software, mobile apps and SEO for businesses in Nepal, from Banepa, Kavre.",
-  // TODO(Prabin): SEO pass (sitemap, robots, Open Graph image, JSON-LD) comes after the pages.
+  applicationName: site.name,
+  authors: [{ name: site.founder }],
+  openGraph: { type: "website", siteName: site.name, locale: "en_US" },
+  twitter: { card: "summary_large_image" },
+  // TODO(Prabin): add the Google Search Console verification code once the domain is live:
+  // verification: { google: "..." },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -38,6 +45,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        <Suspense fallback={null}>
+          <RevealObserver />
+        </Suspense>
       </body>
     </html>
   );

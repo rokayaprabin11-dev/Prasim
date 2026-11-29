@@ -8,7 +8,7 @@ import { projects } from "@/content/projects";
 export function ProjectsPreview() {
   const copy = home.projects;
   return (
-    <section aria-labelledby="projects-title" className="py-16 lg:py-20">
+    <section aria-labelledby="projects-title" className="py-16 lg:py-20" data-reveal>
       <Container>
         <div className="grid items-end gap-5 lg:grid-cols-[1fr_auto_1fr]">
           <div className="hidden lg:block" />

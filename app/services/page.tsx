@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
+import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { ArrowRight, CircleCheck, CodeXml, Lightbulb, MessageSquareText, Rocket } from "lucide-react";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
@@ -10,17 +12,18 @@ import { ServiceIcon } from "@/components/services/ServiceIcon";
 import { processSteps, services } from "@/content/services";
 import { servicesPage } from "@/content/pages";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: servicesPage.meta.title,
   description: servicesPage.meta.description,
-  alternates: { canonical: "/services" },
-};
+  path: "/services",
+});
 
 const stepIcons = [MessageSquareText, Lightbulb, CodeXml, Rocket];
 
 export default function ServicesPage() {
   return (
     <>
+      <BreadcrumbJsonLd items={[{ name: "Services", path: "/services" }]} />
       <PageHero {...servicesPage.hero} />
 
       <section aria-label="Services" className="py-12 lg:py-16">

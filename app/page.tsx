@@ -7,16 +7,20 @@ import { ProjectsPreview } from "@/components/home/ProjectsPreview";
 import { TestimonialsPreview } from "@/components/testimonials/TestimonialsPreview";
 import { CtaBanner } from "@/components/layout/CtaBanner";
 import { home } from "@/content/home";
+import { pageMetadata } from "@/lib/metadata";
+import { OrganizationJsonLd } from "@/components/seo/JsonLd";
 
-export const metadata: Metadata = {
-  title: { absolute: home.meta.title },
+export const metadata: Metadata = pageMetadata({
+  title: home.meta.title,
   description: home.meta.description,
-  alternates: { canonical: "/" },
-};
+  path: "/",
+  absoluteTitle: true,
+});
 
 export default function HomePage() {
   return (
     <>
+      <OrganizationJsonLd />
       <Hero />
       <ServicesOverview />
       <AboutPreview />

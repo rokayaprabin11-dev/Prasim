@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
+import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
@@ -11,11 +13,11 @@ import { publicFileExists } from "@/lib/publicFile";
 import { testimonialsPage } from "@/content/pages";
 import { publishedTestimonials } from "@/content/testimonials";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: testimonialsPage.meta.title,
   description: testimonialsPage.meta.description,
-  alternates: { canonical: "/testimonials" },
-};
+  path: "/testimonials",
+});
 
 // While content/testimonials.ts has no published entries this page is a 404
 // (and it is left out of the nav, footer and sitemap). It works as soon as
@@ -30,6 +32,7 @@ export default function TestimonialsPage() {
 
   return (
     <>
+      <BreadcrumbJsonLd items={[{ name: "Testimonials", path: "/testimonials" }]} />
       <PageHero {...testimonialsPage.hero} />
 
       <section aria-labelledby="feedback-title" className="py-12 lg:py-16">

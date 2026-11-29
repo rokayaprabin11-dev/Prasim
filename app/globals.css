@@ -37,6 +37,19 @@
   }
 }
 
+/* Scroll fade-ins (see components/layout/RevealObserver.tsx). */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    transition:
+      opacity 0.6s ease-out,
+      transform 0.6s ease-out;
+  }
+  [data-reveal-state="hidden"] {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
 @layer utilities {
   /* On navy (footer) and the CTA gradient the green ring is too dark: use white. */
   .focus-light :focus-visible,

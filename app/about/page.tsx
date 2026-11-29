@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
+import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { CircleCheck, Eye, Gem, Handshake, Rocket } from "lucide-react";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
@@ -10,11 +12,11 @@ import { CtaBanner } from "@/components/layout/CtaBanner";
 import { TestimonialsPreview } from "@/components/testimonials/TestimonialsPreview";
 import { aboutPage } from "@/content/pages";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: aboutPage.meta.title,
   description: aboutPage.meta.description,
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+});
 
 const pillarIcons = { rocket: Rocket, eye: Eye, gem: Gem } as const;
 
@@ -22,6 +24,7 @@ export default function AboutPage() {
   const { story, pillars, why } = aboutPage;
   return (
     <>
+      <BreadcrumbJsonLd items={[{ name: "About", path: "/about" }]} />
       <PageHero {...aboutPage.hero} />
 
       <section id="our-story" aria-labelledby="story-title" className="py-12 lg:py-16" data-reveal>

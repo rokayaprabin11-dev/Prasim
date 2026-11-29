@@ -12,7 +12,7 @@ const tiles = ["bg-secondary-50 text-secondary-900", "bg-primary-50 text-accent-
 export function ServicesOverview() {
   const copy = home.services;
   return (
-    <section aria-labelledby="services-title" className="relative py-16 lg:py-20">
+    <section aria-labelledby="services-title" className="relative py-16 lg:py-20" data-reveal>
       <Container>
         <EyebrowLines>{copy.eyebrow}</EyebrowLines>
         <h2
