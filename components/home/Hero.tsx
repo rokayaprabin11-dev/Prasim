@@ -62,7 +62,7 @@ export function Hero() {
         <SmartImage
           src={hero.image.src}
           alt={hero.image.alt}
-          sizes="100vw"
+          sizes="(min-width: 1024px) 1px, 100vw"
           aspect="2 / 1"
           priority
           className="w-full"

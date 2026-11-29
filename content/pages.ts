@@ -155,6 +155,36 @@ export const caseStudy = {
   },
 };
 
+export const blogPage = {
+  meta: {
+    title: "Blog: Websites, SEO & Software Tips",
+    description:
+      "Practical guides on websites, SEO, custom software and mobile apps for businesses in Nepal, from Prasim Tech in Banepa.",
+  },
+  hero: {
+    eyebrow: "Our Blog",
+    heading: { text: "Tips & ", highlight: "Insights" } satisfies HeadingCopy,
+    intro: "Practical guides on websites, SEO, software and apps for businesses in Nepal.",
+    image: { src: "/images/hero/blog-hero.webp", alt: "", focus: "85% 50%" },
+  },
+  filterLabel: "Filter articles by category",
+  allLabel: "All Articles",
+  readMore: "Read Article",
+  minRead: "min read",
+  post: {
+    breadcrumb: "Blog",
+    by: "By",
+    published: "Published",
+    updated: "Updated",
+    moreHeading: "More Articles",
+  },
+  cta: {
+    title: "Need Help With Your Website?",
+    text: "Tell us what you need and get a free, no-obligation quote.",
+    button: { label: "Get a Quote", href: "/contact" },
+  },
+};
+
 export const contactPage = {
   meta: {
     title: "Contact Us",

@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { RevealObserver } from "@/components/layout/RevealObserver";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -45,9 +43,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
-        <Suspense fallback={null}>
-          <RevealObserver />
-        </Suspense>
       </body>
     </html>
   );

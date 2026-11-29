@@ -46,6 +46,7 @@ touching any layout code.
 | `content/projects.ts` | Projects and case-study text (`problem`, `result`, `stack`, `screenshots`) |
 | `content/testimonials.ts` | Client quotes |
 | `content/faqs.ts` | Contact page FAQ |
+| `content/blog/*.md` | Blog posts (see below) |
 
 A few rules are built in:
 
@@ -58,6 +59,33 @@ A few rules are built in:
   hidden, so nothing unfinished is published.
 - **TODOs.** Search the project for `TODO(Prabin)` to find everything still waiting for real
   details.
+
+## Writing blog posts
+
+Posts are Markdown files in `content/blog/`. The file name is the URL:
+`content/blog/website-launch-checklist.md` becomes `/blog/website-launch-checklist`.
+
+```markdown
+---
+title: "Post title"
+description: "One or two sentences. Used in Google results and on the card."
+date: 2026-12-01          # YYYY-MM-DD
+updated: 2026-12-10       # optional
+category: "SEO"           # used for the filter chips
+tags: ["SEO", "Local business"]
+cover:                    # optional, 1600x900 WebP
+  src: /images/blog/post-title.webp
+  alt: "What the image shows"
+draft: true               # drafts only show in `npm run dev`
+---
+
+Write the article here. Start sections with `##` (the title is already the page heading).
+```
+
+- Set `draft: false` to publish. The Blog link appears in the header and footer, and the post
+  is added to the sitemap, as soon as at least one post is published. Until then `/blog` is a 404.
+- `content/blog/website-launch-checklist.md` is an example draft. Edit it in your own words or delete it.
+- The build fails with a clear message if a post is missing `title`, `description`, `date` or `category`.
 
 ## Images
 

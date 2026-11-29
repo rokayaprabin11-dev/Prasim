@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import { DetailSkeleton } from "@/components/ui/DetailSkeleton";
 import { pageMetadata } from "@/lib/metadata";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import Link from "next/link";
@@ -34,7 +36,17 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
 
 // Case study: challenge → what we built → result → stack → screenshots.
 // Sections whose text isn't written yet (null in content/projects.ts) are hidden.
-export default async function CaseStudyPage({ params }: PageProps<"/projects/[slug]">) {
+// The page reads `params`, so its content sits in <Suspense>: client navigations
+// show the skeleton instantly while the slug resolves (Next 16 instant navigation).
+export default function CaseStudyPage(props: PageProps<"/projects/[slug]">) {
+  return (
+    <Suspense fallback={<DetailSkeleton />}>
+      <CaseStudyPageContent params={props.params} />
+    </Suspense>
+  );
+}
+
+async function CaseStudyPageContent({ params }: { params: PageProps<"/projects/[slug]">["params"] }) {
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) notFound();
@@ -99,7 +111,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/projects/[sl
                 </a>
               )}
             </div>
-            <DeviceFrame src={project.image.src} alt={project.image.alt} withPhone />
+            <DeviceFrame src={project.image.src} alt={project.image.alt} withPhone priority />
           </div>
         </Container>
       </section>

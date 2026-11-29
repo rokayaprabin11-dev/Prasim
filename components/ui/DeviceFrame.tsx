@@ -6,11 +6,14 @@ export function DeviceFrame({
   src,
   alt,
   withPhone = false,
+  priority = false,
   className = "",
 }: {
   src: string;
   alt: string;
   withPhone?: boolean;
+  /** Set on the page's main (LCP) image. */
+  priority?: boolean;
   className?: string;
 }) {
   return (
@@ -18,7 +21,7 @@ export function DeviceFrame({
       <div className="mx-auto w-[88%]">
         {/* screen */}
         <div className="rounded-t-xl border-[10px] border-b-[14px] border-neutral-900 bg-neutral-900 shadow-xl">
-          <SmartImage src={src} alt={alt} aspect="16 / 10" sizes="(min-width: 1024px) 520px, 90vw" className="rounded-sm" />
+          <SmartImage src={src} alt={alt} aspect="16 / 10" sizes="(min-width: 1024px) 520px, 90vw" priority={priority} className="rounded-sm" />
         </div>
       </div>
       {/* base */}

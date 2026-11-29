@@ -33,7 +33,7 @@ export function PageHero({ eyebrow, heading, intro, image, action, children, div
 
       {/* Mobile: photo under the text. Before the decorations so the waves sit on top of it. */}
       <div className="relative lg:hidden">
-        <SmartImage src={image.src} alt={image.alt} focus={image.focus} sizes="100vw" aspect="2 / 1" priority className="w-full" />
+        <SmartImage src={image.src} alt={image.alt} focus={image.focus} sizes="(min-width: 1024px) 1px, 100vw" aspect="2 / 1" priority className="w-full" />
       </div>
       <HeroDecor />
 

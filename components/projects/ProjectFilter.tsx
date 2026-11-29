@@ -11,11 +11,17 @@ export function ProjectFilter({
   categories,
   allLabel,
   groupLabel,
+  noun = ["project", "projects"],
+  gridClassName = "sm:grid-cols-2 xl:grid-cols-4",
 }: {
   items: Item[];
   categories: { value: string; label: string; icon: ReactNode }[];
   allLabel: string;
   groupLabel: string;
+  /** Singular/plural for the screen-reader count, e.g. ["project", "projects"]. */
+  noun?: [string, string];
+  /** Grid columns class for the card list. */
+  gridClassName?: string;
 }) {
   const [active, setActive] = useState<string | null>(null);
   const visible = active ? items.filter((item) => item.category === active) : items;
@@ -42,14 +48,16 @@ export function ProjectFilter({
 
   return (
     <>
-      <div role="group" aria-label={groupLabel} className="flex flex-wrap justify-center gap-2 sm:gap-3">
-        {chip(null, allLabel)}
-        {categories.map((c) => chip(c.value, c.label, c.icon))}
-      </div>
+      {categories.length > 0 && (
+        <div role="group" aria-label={groupLabel} className="flex flex-wrap justify-center gap-2 sm:gap-3">
+          {chip(null, allLabel)}
+          {categories.map((c) => chip(c.value, c.label, c.icon))}
+        </div>
+      )}
       <p role="status" className="sr-only">
-        Showing {visible.length} {visible.length === 1 ? "project" : "projects"}
+        Showing {visible.length} {visible.length === 1 ? noun[0] : noun[1]}
       </p>
-      <ul className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+      <ul className={`mt-6 grid gap-5 ${gridClassName}`}>
         {visible.map((item) => (
           <li key={item.key}>{item.card}</li>
         ))}

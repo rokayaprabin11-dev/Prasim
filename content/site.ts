@@ -15,6 +15,8 @@ export type NavItem = {
   hasServicesMenu?: boolean;
   /** Only show this item when at least one published testimonial exists. */
   requiresTestimonials?: boolean;
+  /** Only show this item when at least one blog post is published. */
+  requiresPosts?: boolean;
 };
 
 export const site = {
@@ -65,6 +67,7 @@ export const mainNav: NavItem[] = [
   { label: "Services", href: "/services", hasServicesMenu: true },
   { label: "About", href: "/about" },
   { label: "Projects", href: "/projects" },
+  { label: "Blog", href: "/blog", requiresPosts: true },
   { label: "Testimonials", href: "/testimonials", requiresTestimonials: true },
   { label: "Contact", href: "/contact" },
 ];

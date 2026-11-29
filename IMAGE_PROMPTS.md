@@ -127,6 +127,14 @@ save them as `public/images/projects/<slug>.webp`:
 Generate a background, then add the logo and the line "Web, Software & Digital Growth · Banepa, Nepal" in Canva:
 > Minimal clean background, soft white on the left fading into light mint green, a blurred laptop with plants on the far right edge, lots of empty space on the left two thirds, [STYLE SUFFIX]
 
+### 18. Blog hero
+**Path:** `public/images/hero/blog-hero.webp` · **Size:** 2400×900 (8:3)
+> An open notebook and a pen next to a laptop on a bright white desk, the laptop screen showing a blurred article layout with unreadable text, a plain white ceramic mug with the logo added later, a small green plant, all positioned in the right half of the frame, left half calm soft-white empty space for a headline, [STYLE SUFFIX]
+
+### 19. Blog post covers (optional)
+**Path:** `public/images/blog/<post-slug>.webp` · **Size:** 1600×900 (16:9)
+Set it in the post's front matter (`cover: { src, alt }`). Posts without a cover get a navy-to-green tile drawn in code, so covers are optional.
+
 ---
 
 ## Checklist
@@ -148,3 +156,5 @@ Generate a background, then add the logo and the line "Web, Software & Digital G
 | 15 | projects/*.webp (real screenshots) | ☐ |
 | 16 | cta/cta-mountains.webp (optional) | Not needed: drawn in code |
 | 17 | og/og-default.webp | Not needed: drawn in code |
+| 18 | hero/blog-hero.webp | ☐ |
+| 19 | blog/<slug>.webp (optional) | ☐ |
