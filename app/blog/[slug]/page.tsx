@@ -38,7 +38,11 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
       modifiedTime: post.updated ?? post.date,
       authors: [post.author],
       tags: post.tags,
+      ...(post.cover ? { images: [{ url: post.cover.src, width: 1600, height: 900, alt: post.cover.alt }] } : {}),
     },
+    ...(post.cover
+      ? { twitter: { ...base.twitter, card: "summary_large_image" as const, images: [post.cover.src] } }
+      : {}),
     ...(post.draft ? { robots: { index: false, follow: false } } : {}),
   };
 }
