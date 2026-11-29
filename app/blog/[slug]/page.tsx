@@ -30,6 +30,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   return {
     ...base,
     authors: [{ name: post.author }],
+    ...(post.keywords.length ? { keywords: post.keywords } : {}),
     openGraph: {
       ...base.openGraph,
       type: "article",
@@ -84,7 +85,7 @@ async function PostPageContent({ params }: { params: PageProps<"/blog/[slug]">["
           mainEntityOfPage: url,
           url,
           ...(post.cover ? { image: new URL(post.cover.src, site.url).toString() } : {}),
-          keywords: post.tags.join(", "),
+          keywords: [...post.keywords, ...post.tags].join(", "),
         }}
       />
 

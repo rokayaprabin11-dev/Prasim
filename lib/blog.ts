@@ -1,10 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import { marked } from "marked";
+import { Marked } from "marked";
 import { site } from "@/content/site";
 
-// Blog posts are Markdown files in content/blog/<slug>.md (see README).
+// Blog posts are Markdown files in content/blog/<slug>.md or .mdx (see README).
+// .mdx files are read as plain Markdown: JSX components are not supported.
 // Files are read synchronously, which Cache Components treats as part of the
 // static build, so every post is prerendered.
 //
@@ -21,6 +22,8 @@ export type PostMeta = {
   updated?: string;
   category: string;
   tags: string[];
+  /** SEO keywords (front matter `keywords`): meta + structured data, not shown on the page. */
+  keywords: string[];
   author: string;
   cover?: { src: string; alt: string };
   /** Drafts are visible in `npm run dev` only. */
@@ -31,6 +34,20 @@ export type PostMeta = {
 export type Post = PostMeta & { html: string };
 
 const dir = path.join(process.cwd(), "content", "blog");
+
+// Task-list items ("- [ ] …") render as a drawn box instead of a disabled
+// <input>, which would be an unlabelled form control for screen readers.
+// `breaks`: a single line break inside a paragraph is kept, so FAQ answers
+// written on the line after a bold question start on their own line.
+const markdown = new Marked({
+  gfm: true,
+  breaks: true,
+  renderer: {
+    checkbox({ checked }) {
+      return `<span class="task-box${checked ? " is-checked" : ""}" aria-hidden="true"></span>`;
+    },
+  },
+});
 const showDrafts = process.env.NODE_ENV === "development";
 const isoDate = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -41,9 +58,10 @@ function fail(file: string, message: string): never {
 function readPost(file: string): Post {
   const raw = fs.readFileSync(path.join(dir, file), "utf8");
   const { data, content } = matter(raw);
-  const slug = file.replace(/\.md$/, "");
+  // The URL comes from the front matter `slug` if set, otherwise the file name.
+  const slug = typeof data.slug === "string" && data.slug ? data.slug : file.replace(/\.mdx?$/, "");
 
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) fail(file, "file name must be lowercase-with-dashes.md");
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) fail(file, "slug / file name must be lowercase-with-dashes");
   if (slug === "page") fail(file, '"page" is reserved for /blog/page/2, /blog/page/3 …');
   for (const field of ["title", "description", "date", "category"] as const) {
     if (typeof data[field] !== "string" && !(field === "date" && data[field] instanceof Date)) {
@@ -66,6 +84,7 @@ function readPost(file: string): Post {
     updated,
     category: data.category,
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
+    keywords: Array.isArray(data.keywords) ? data.keywords.map(String) : [],
     author: typeof data.author === "string" ? data.author : site.founder,
     cover:
       data.cover && typeof data.cover === "object" && data.cover.src
@@ -73,17 +92,28 @@ function readPost(file: string): Post {
         : undefined,
     draft: data.draft === true,
     readingMinutes: Math.max(1, Math.round(words / 200)),
-    html: marked.parse(content, { async: false, gfm: true }),
+    html: markdown.parse(content, { async: false }),
   };
 }
 
 /** Published posts (plus drafts in development), newest first. */
 export function getPosts(): Post[] {
   if (!fs.existsSync(dir)) return [];
-  return fs
+  const posts = fs
     .readdirSync(dir)
-    .filter((f) => f.endsWith(".md") && !f.startsWith("_"))
-    .map(readPost)
+    .filter((f) => /\.mdx?$/.test(f) && !f.startsWith("_"))
+    .map((f) => [f, readPost(f)] as const);
+
+  // Two files must never claim the same URL.
+  const seen = new Map<string, string>();
+  for (const [file, post] of posts) {
+    const other = seen.get(post.slug);
+    if (other) throw new Error(`content/blog: "${file}" and "${other}" both use the slug "${post.slug}"`);
+    seen.set(post.slug, file);
+  }
+
+  return posts
+    .map(([, post]) => post)
     .filter((p) => showDrafts || !p.draft)
     .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 }

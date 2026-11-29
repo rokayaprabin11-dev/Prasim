@@ -1,0 +1,196 @@
+---
+title: "School Management Software in Nepal: Ready-Made vs Custom-Built (What I Learned Building One)"
+description: "Ready-made or custom school software in Nepal? Fees, accounts, biometric attendance, power cuts and data migration, from a developer who built one."
+slug: "school-management-software-nepal"
+date: "2026-12-08"
+author: "Prabin Rokaya"
+category: "Custom Software"
+keywords: ["school management software Nepal", "school fee software Nepal", "biometric attendance system school", "school ERP Nepal", "custom school software"]
+---
+
+If you run a private school in Nepal, you've probably had at least one of these days: a parent disputes a fee they say they paid, the receipt book is missing a page, the accountant is on leave and nobody else understands the Excel file, or the monthly attendance report takes three people a full afternoon.
+
+That's usually when someone suggests "school software". Then the questions start. Which one? Ready-made or built for us? What about load-shedding? What happens to our old data? Will the teachers actually use it?
+
+I build custom software, including a fee, accounting and biometric attendance system for a private English-medium school. This article is what I wish every school owner knew before spending money. It isn't a sales pitch for one option. In some cases a ready-made product really is the better choice.
+
+## What a school actually needs (start here, not with features)
+
+Software vendors love long feature lists: 40 modules, parent apps, AI report cards. Most schools use a fraction of that. Before you look at any product, write down the problems that cost you time or money today. For most schools I talk to, the core list looks like this:
+
+**Fees**
+- Fee structures that differ by class, with admission, monthly, exam, transport and other charges
+- Discounts and scholarships (sibling discount, staff children, merit scholarships)
+- Printed receipts with a proper receipt number sequence
+- Dues lists: who owes what, by class, at any moment
+- Fine or late-fee rules, if you use them
+
+**Accounting**
+- Daily collection summary that matches the cash in hand
+- Income and expense records
+- Reports for the management committee and the auditor
+
+**Attendance**
+- Student attendance, daily or by period
+- Staff attendance, often with a fingerprint or face device
+- Monthly reports without manual counting
+
+**Records**
+- Student details, guardian contacts, class and section history
+- Search: find any student's full payment history in seconds
+
+Everything else (exam marksheets, library, transport routes, SMS to parents, parent apps) is useful, but optional. Decide what you need in year one. You can add more later.
+
+## Ready-made school software: the honest pros and cons
+
+There are many school management products sold in Nepal, usually as an online subscription (often called a school ERP). Some are good.
+
+**Where ready-made wins**
+
+- **Faster start.** You can often begin within days.
+- **Lower upfront cost.** You pay a subscription instead of a development fee.
+- **Lots of modules.** Marksheets, timetables and parent apps are usually included.
+- **Updates.** The vendor fixes bugs and adds features over time.
+
+**Where ready-made hurts**
+
+- **Your process has to fit their software.** If your fee rules are unusual (different discounts for different families, mid-year fee changes, special transport billing), you either change how you work or pay for customisation.
+- **You pay every year,** often per student. Over five or more years, that can add up to more than a custom system.
+- **Internet dependency.** Most ready-made systems run online. If the internet is down, the fee counter stops.
+- **Your data lives on their server.** Ask: can you export everything, in a usable format, if you leave?
+- **Support can be slow,** especially in smaller towns, and sometimes in another city.
+
+## Custom-built software: the honest pros and cons
+
+Custom software is built around how your school already works.
+
+**Where custom wins**
+
+- **It fits your rules exactly.** Your fee heads, your discounts, your receipt format, your reports.
+- **It can work offline.** It can run on computers inside the school, so a broken internet connection doesn't stop fee collection.
+- **You own it.** No per-student yearly fee, and your data stays in your building.
+- **It can grow with you.** Start with fees and attendance, and add exams or SMS later.
+
+**Where custom hurts**
+
+- **Higher upfront cost** than a first-year subscription.
+- **It takes time to build:** weeks, not days.
+- **You depend on your developer** for changes and fixes. Choose someone you trust to stay around, and insist on proper backups and documentation.
+- **Fewer extras at the start.** You get what you ask for, not 40 modules.
+
+**A simple rule of thumb:** if a ready-made product fits 90% of how your school works and your internet is reliable, try it first. If you keep fighting the software, need it to work during internet outages, or want to stop paying a yearly per-student fee, custom is worth considering.
+
+## Building for Nepali realities: power cuts, internet and shared computers
+
+This is where many systems fail. Software designed for a perfect office doesn't survive a school office in Nepal. Here's what I plan for now, much of it learned the hard way.
+
+### Power cuts with no UPS
+
+Many schools don't have a UPS on every computer. If the power goes off in the middle of saving a fee payment, a badly built system can lose the record or, worse, save half of it.
+
+What helps:
+
+- **Use a laptop as the main (server) computer.** Its battery acts like a built-in UPS. That's exactly the setup we chose for one school that had no UPS at all.
+- **Save every payment as a single transaction.** Either the whole payment is saved or none of it is. No half-saved receipts.
+- **Automatic daily backups** to a second location: a USB drive, another computer, or cloud storage when the internet is available.
+
+### Internet that comes and goes
+
+If fee collection depends on the internet, an outage on admission day is a disaster. A system that runs on the school's local network keeps working regardless. Online features like SMS or cloud backup can simply wait and send when the connection returns.
+
+### Two or three computers sharing one system
+
+Usually the accountant, the front office and the principal all need access. That means one main computer holds the data, and the others connect to it over the school's local network. Each person gets their own login and permissions: the front desk can take payments, but only the accountant can edit or cancel a receipt.
+
+## Biometric attendance: how the fingerprint device connects
+
+Many schools already own a fingerprint or face attendance device. Brands like Hikvision and ZKTeco are common in Nepal. Often the device is mounted on the wall, staff punch in every day, and the data just sits inside it because nothing reads it.
+
+Good school software can:
+
+- **pull punch records** from the device automatically, over the network or by USB
+- **match each fingerprint ID** to the right staff member or student
+- **apply your rules:** office hours, late arrival after a set time, half days, holidays
+- **produce monthly reports** that payroll can use directly
+
+Before buying a device, or software that claims to support yours, check three things:
+
+1. **The exact model** and whether the software has worked with it before.
+2. **How data comes out:** network connection, USB export, or a cloud service.
+3. **Who sets up the user IDs** so the fingerprint numbers match the software's staff list.
+
+Device integration is the part of a project most likely to take longer than planned. Every model behaves a little differently. Budget time for testing with your actual device on site.
+
+## Moving your existing records without losing data
+
+Schools rarely start from zero. You might have Excel sheets, an older program, or a system already running on one or two computers with real student and payment data.
+
+The safest way to migrate:
+
+1. **Freeze a copy** of all existing data before anything changes.
+2. **Clean it:** fix duplicate students, wrong class names and missing guardian numbers.
+3. **Import it into the new system** and compare totals. The fees collected and dues per class must match the old records exactly.
+4. **Run both systems side by side** for a short period, if you can.
+5. **Switch fully** only when the numbers agree, ideally at the start of a month or term rather than in the middle of admissions.
+
+Student data is sensitive. It includes children's names, guardians' phone numbers and family finances. Whoever builds or installs your system should treat it that way: limited access, strong passwords, no copies on personal phones, and no real student data used in demos or screenshots.
+
+## Getting staff to actually use it
+
+The best software fails if the accountant quietly goes back to the receipt book. A few things make adoption much easier:
+
+- **Involve the people who'll use it** from the start. The accountant knows the fee rules better than anyone, so build around their workflow.
+- **Keep screens simple.** The front desk needs a fast "take payment" screen, not a dashboard with fifty buttons.
+- **Print receipts that look familiar.** Keep the school's existing receipt layout where possible, so parents don't think something has changed.
+- **Train at the school, on the real computers,** with real (or realistic) data. One hands-on session beats a long manual.
+- **Be available in the first weeks.** Most questions come up during the first busy collection days.
+
+## What does it cost, and how long does it take?
+
+It depends on scope more than anything else. The main cost drivers are:
+
+- **The number of modules** (fees only, or fees + accounts + attendance + exams)
+- **How complicated your fee rules are**
+- **Device integration** (biometric hardware)
+- **The number of computers and users**
+- **Data migration** from your old system
+- **Training and support** after launch
+
+A focused system (fees, receipts, dues and reports) can be built in a few weeks. Adding accounting, staff and student attendance with a device, and migration from old records usually means a couple of months, including testing at the school.
+
+When comparing prices, compare them over three to five years, not one. A low yearly subscription can cost more than a one-time custom build over that time. Equally, a cheap custom build with no support can cost you far more when something breaks during admissions.
+
+## Questions to ask before you choose any school software
+
+Whether you choose ready-made or custom, ask:
+
+1. Can it handle our exact fee structure, discounts and scholarships? Show me with our real numbers.
+2. What happens when the internet is down? And when the power goes off mid-payment?
+3. Where is our data stored, and how is it backed up?
+4. Can we export all our data if we stop using you?
+5. Does it work with our attendance device? Which model have you integrated before?
+6. Who can edit or cancel a receipt, and is every change logged?
+7. What does it cost over five years, including support and updates?
+8. Who do we call when something breaks, and how quickly will they respond?
+9. Will you train our accountant and front-office staff?
+10. Can we talk to another school that uses it?
+
+If a vendor can't answer these clearly, that tells you a lot.
+
+## Frequently asked questions
+
+**Can school software work without internet?**
+Yes, if it's designed to run on the school's local network. Many online products can't. Ask before you buy.
+
+**Is my school's data safe in custom software?**
+It can be safer, because the data stays on computers you control, but only if backups and access rules are set up properly. Ask who has access and where backups go.
+
+**Can teachers and staff use it without much training?**
+They should be able to. Good school software is built around the few tasks each person does daily: taking a payment, marking attendance, printing a report. A short hands-on training at the school is usually enough.
+
+**Can we start small and add features later?**
+With custom software, yes. That's often the best approach: start with fees and attendance, get comfortable, then add exams or SMS.
+
+---
+
+**Thinking about software for your school?** At Prasim Tech, I build fee, accounting and attendance systems that work in real Nepali school offices, with power cuts, patchy internet and shared computers included. [See how we approach custom software](/services), [read about our school project](/projects/mikey-ems), or [send me a message](/contact) with how your school works today. I'll give you an honest answer, even if that answer is "a ready-made product will do".

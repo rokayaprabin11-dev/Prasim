@@ -122,6 +122,24 @@
 .prose-blog li + li {
   margin-top: 0.4em;
 }
+.prose-blog li:has(> .task-box) {
+  list-style: none;
+  margin-left: -1.4em;
+  display: flex;
+  gap: 0.6em;
+  align-items: baseline;
+}
+.prose-blog .task-box {
+  flex: none;
+  width: 1.05em;
+  height: 1.05em;
+  border: 2px solid var(--color-brand);
+  border-radius: 0.3em;
+  transform: translateY(0.15em);
+}
+.prose-blog .task-box.is-checked {
+  background: var(--color-brand);
+}
 .prose-blog li::marker {
   color: var(--color-brand);
 }

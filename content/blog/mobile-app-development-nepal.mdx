@@ -1,0 +1,176 @@
+---
+title: "Mobile App Development in Nepal: Cost, Timeline and Why Flutter Saves You Money"
+description: "What a mobile app costs in Nepal, realistic timelines, costs after launch, and why Flutter often saves money on Android and iOS."
+slug: "mobile-app-development-nepal"
+date: "2026-12-29"
+author: "Prabin Rokaya"
+category: "Mobile Apps"
+keywords: ["mobile app development cost Nepal", "Flutter app Nepal", "app development company Nepal", "Android app development Nepal", "how much does an app cost Nepal"]
+---
+
+Every few weeks someone tells me, "I have an idea for an app." Sometimes it's a delivery service, sometimes a booking app for a clinic, sometimes an app for a school, a cooperative or a tourism business. The idea is usually good. The questions that come next are always the same: how much will it cost, how long will it take, and do I need separate apps for Android and iPhone?
+
+This article answers those questions honestly, based on how apps are actually built today and on my own experience building a Flutter app with a Django backend. It also covers the question most people skip: do you actually need an app, or would a website do the job better?
+
+## First: do you really need an app?
+
+An app is the right choice when people will use it **regularly**, and it needs things a website can't do well. A website is often the better (and much cheaper) choice when people visit **occasionally**.
+
+**An app makes sense when you need:**
+
+- frequent, repeat use: daily orders, bookings, tracking, learning, messaging
+- push notifications to bring users back ("Your order is on the way", "Fee due tomorrow")
+- phone features like the camera, GPS location, offline use, fingerprint or face login
+- a logged-in experience that users return to: accounts, history, saved items
+- an icon on the user's home screen as part of your brand
+
+**A website (or web app) is usually enough when:**
+
+- people visit a few times a year (a hotel, a construction company, a consultancy)
+- you mainly need information, enquiries and bookings
+- your budget is limited and you need to launch quickly
+- you want Google to find your content (Google indexes websites much more easily than app content)
+
+There's also a middle path: a **mobile-friendly web app** first, then a native app once you've proven people use it. Many successful products started that way.
+
+## What is Flutter, in plain words?
+
+Traditionally, a business that wanted apps for both Android and iPhone had to build **two separate apps**, one in Kotlin or Java for Android and one in Swift for iOS. That meant two codebases, often two developers, and roughly double the cost and maintenance.
+
+**Flutter** is a framework made by Google that lets developers build **one codebase** that runs on both Android and iOS. (It can also build web and desktop apps.) It's written in a language called Dart.
+
+Why that matters for your budget:
+
+- **One codebase instead of two:** less development time, and fixes and new features go to both platforms at once.
+- **Consistent design** on Android and iPhone.
+- **Good performance** for the vast majority of business apps. Flutter apps compile to native code, so they don't feel like a website wrapped in an app.
+- **A large community and many ready-made packages** for maps, payments, notifications, camera and more.
+
+Flutter isn't the only cross-platform option (React Native is another popular one), and for a few very specialised apps, separate native apps still make sense. But for most business apps in Nepal (booking, ordering, school, delivery, membership, information and service apps) Flutter is a practical, cost-effective choice.
+
+## What drives the cost of an app
+
+"How much does an app cost?" has the same honest answer as "how much does a house cost?": it depends on what you build. Here are the factors that actually move the price.
+
+### 1. Number of screens and features
+
+A simple app with a handful of screens (information, a contact form, a few lists) is a small project. An app with user accounts, search, filters, bookings, payments, chat and an admin panel is a large one. Every feature needs design, development and testing.
+
+### 2. The backend (the part users don't see)
+
+Most real apps need a **backend**: a server and database that store users, orders, bookings and content, plus an **admin panel** so your team can manage everything. This is often as much work as the app itself, and it's the part people forget when they ask for "just an app".
+
+For example, an app that shows heritage sites in two languages doesn't just need app screens. It needs a database of sites, search that works in English and Nepali, location data for maps, user accounts, and an admin panel to add and update content. That's the kind of backend I built for Sampada, using Django REST Framework with PostgreSQL and PostGIS for location data.
+
+### 3. User accounts and security
+
+Login with phone, email or Google; password reset; roles (customer, staff, admin). Security is not optional: tokens, secure storage, and protecting users' data properly. Getting authentication right takes time, and cutting corners here causes the worst problems later.
+
+### 4. Maps and location
+
+Showing places on a map, getting the user's location, calculating distances or showing directions. These add complexity, and some map services charge for heavy usage.
+
+### 5. Payments
+
+Integrating eSewa, Khalti, Fonepay, bank or card payments means working with each provider's integration process, handling failed payments and refunds, and testing carefully. Each payment method adds work.
+
+### 6. Design
+
+A clean design based on standard components costs less than a fully custom, illustrated, animated design. Good design is worth paying for, but decide what level you need.
+
+### 7. Language support
+
+Supporting both English and Nepali properly means more than translating labels. It means fonts that render Devanagari well, search that works in both scripts, and content entered in both languages.
+
+### 8. Testing on real devices
+
+Apps need testing on different phones, especially lower-cost Android phones that many people in Nepal use, and on slow or unstable connections.
+
+## Realistic timelines
+
+Timelines depend on scope, but as a rough guide:
+
+- **Simple app** (a few screens, basic backend or none): a few weeks to around two months
+- **Medium app** (accounts, a backend with admin panel, bookings or orders, notifications): around two to four months
+- **Complex app** (payments, maps, real-time features, multiple user roles, two languages): four to six months or more
+
+A typical project moves through these stages:
+
+1. **Discovery:** define users, core features and what version 1 must include
+2. **Design:** screen flows and visual design, approved before coding starts
+3. **Backend and app development,** in short cycles so you see progress regularly
+4. **Testing** on real devices, with real users if possible
+5. **Store submission:** publishing on the Google Play Store and Apple App Store, which includes their review process
+6. **Launch and fixes:** the first weeks after launch always reveal things to improve
+
+The single best way to save time and money is to **launch a smaller first version** (an MVP) with only the features users need most. Then build more based on how people actually use it.
+
+## Costs after launch (don't skip this)
+
+Many app budgets only cover building the app. These ongoing costs are real:
+
+- **Store accounts:** Google Play charges a one-time registration fee, and the Apple Developer Program charges a yearly fee. You need an Apple account to publish on iPhone.
+- **Server and database hosting** for the backend, which grows as you get more users.
+- **Third-party services:** maps, SMS, push notifications, email, file storage. Many are free at small scale and charge as you grow.
+- **Maintenance:** Android and iOS release new versions every year, and apps need updates to keep working and to meet store requirements.
+- **New features and fixes** based on user feedback.
+
+A reasonable plan sets aside a yearly maintenance budget from the start.
+
+## Common mistakes that make apps fail (or cost double)
+
+I see the same problems again and again. Avoiding them saves more money than any discount.
+
+**Building everything at once.** A first version with twenty features takes months, and you only learn after launch which five features people actually use. Launch small, measure, then grow.
+
+**No plan for getting users.** Publishing on the Play Store doesn't bring downloads by itself. Plan how people will find the app: your existing customers, your website, social media, staff at the counter telling people about it.
+
+**Forgetting the admin side.** Your team needs to add products, approve bookings, answer users and see reports. If that means editing the database by hand, the app becomes a burden within weeks.
+
+**Ignoring slow connections and budget phones.** An app that works perfectly on the developer's new phone over office Wi-Fi may be painfully slow on a three-year-old Android phone on mobile data. Test on the devices your users actually own.
+
+**Unclear ownership.** If the developer owns the source code, the store account or the server, you don't fully own your product. Get everything in your company's name from day one.
+
+**No budget after launch.** The first month after launch is when real users find real problems. Keep time and money aside for fixes and quick improvements.
+
+**Copying a big app's features.** You don't need everything Pathao or Daraz has. Focus on the one problem your users have and solve it well.
+
+## How to choose an app developer in Nepal
+
+- **Look at apps they've actually built.** Ask what they did themselves: design, app, backend, or all of it.
+- **Ask who builds the backend and admin panel.** An app without a solid backend isn't a product.
+- **Ask about security:** how logins, passwords and user data are protected.
+- **Make sure you own everything:** source code, store accounts, server and domain should be in your name.
+- **Ask for a written scope** with features listed, a timeline and payment milestones linked to delivered work.
+- **Ask about support after launch** and what it costs.
+
+## A real example: building Sampada
+
+Sampada is a bilingual (English and Nepali) app for discovering Nepal's heritage sites, temples and cultural places. Building it taught me what "an app" really involves:
+
+- **The Flutter app** with a clean architecture, so screens, data and business logic stay separate and the app stays maintainable as it grows
+- **A Django REST Framework backend** with PostgreSQL and PostGIS, so the app can handle location-based features like finding sites by district or distance
+- **Bilingual search** that works for both English and Nepali text
+- **Secure authentication,** where the details matter: proper logout, safe token refresh, and protecting user sessions
+- **An admin panel** so content can be managed without touching code
+- **Accessibility checks:** auditing contrast, touch-target sizes and screen-reader labels, then fixing what fails
+
+None of that is visible in a quick demo video, but all of it decides whether an app survives real users. It's also why I always plan the backend and admin panel together with the app from day one.
+
+## Frequently asked questions
+
+**Is one Flutter app really enough for both Android and iPhone?**
+For most business apps, yes. You still publish two store listings (Google Play and App Store), but they come from one codebase.
+
+**Can I build only an Android app first?**
+Yes. Many businesses in Nepal start with Android because most of their users have Android phones. With Flutter, adding iOS later is much easier than rebuilding.
+
+**How much does it cost to keep an app running?**
+It depends on your users and services, but always plan for hosting, store fees, third-party services and yearly updates. Ask your developer for an estimate before you build.
+
+**Can my existing website and app share the same data?**
+Yes, if they're built on the same backend. That's often the best setup: one database, with a website and an app on top.
+
+---
+
+**Have an app idea?** At Prasim Tech, I build Flutter apps for Android and iOS together with the backend and admin panel, and I'll tell you honestly if a website would serve you better first. [See our mobile app services](/services), [read about Sampada](/projects/sampada), or [send me your idea](/contact).

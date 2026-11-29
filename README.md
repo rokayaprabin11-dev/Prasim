@@ -63,8 +63,10 @@ A few rules are built in:
 
 ## Writing blog posts
 
-Posts are Markdown files in `content/blog/`. The file name is the URL:
-`content/blog/website-launch-checklist.md` becomes `/blog/website-launch-checklist`.
+Posts are Markdown files (`.md` or `.mdx`) in `content/blog/`. The URL is the `slug` in the
+front matter, or the file name if there's no slug:
+`content/blog/website-cost-nepal.mdx` becomes `/blog/website-cost-nepal`.
+`.mdx` files are read as plain Markdown (no JSX components). Task lists (`- [ ]`) and tables work.
 
 ```markdown
 ---
@@ -73,11 +75,12 @@ description: "One or two sentences. Used in Google results and on the card."
 date: 2026-12-01          # YYYY-MM-DD
 updated: 2026-12-10       # optional
 category: "SEO"           # used for the filter chips
-tags: ["SEO", "Local business"]
+tags: ["SEO", "Local business"]                 # optional, shown under the article
+keywords: ["local SEO Banepa", "Google Maps Kavre"]  # optional, SEO only (not shown)
 cover:                    # optional, 1600x900 WebP
   src: /images/blog/post-title.webp
   alt: "What the image shows"
-draft: true               # drafts only show in `npm run dev`
+draft: true               # optional; drafts only show in `npm run dev`. Leave out to publish.
 ---
 
 Write the article here. Start sections with `##` (the title is already the page heading).
