@@ -18,15 +18,16 @@ export function Logo({ inverse = false, className = "", onNavigate }: Props) {
       href="/"
       onNavigate={onNavigate}
       className={`inline-flex items-center gap-2.5 ${className}`}
-      aria-label={`${site.name} home`}
     >
       <LogoMark inverse={inverse} className="h-11 w-auto shrink-0 sm:h-12" />
       <span className="flex flex-col leading-none">
         <span className="text-[1.45rem] font-extrabold tracking-tight sm:text-[1.6rem]">
           <span className={inverse ? "text-white" : "text-secondary-900"}>Prasim</span>{" "}
           <span className="text-brand">Tech</span>
+          <span className="sr-only"> home</span>
         </span>
         <span
+          aria-hidden="true"
           className={`mt-1 text-[0.7rem] font-semibold tracking-wide ${
             inverse ? "text-white" : "text-secondary-900"
           }`}
