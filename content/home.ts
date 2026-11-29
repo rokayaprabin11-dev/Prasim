@@ -10,13 +10,13 @@ export const home = {
   },
 
   hero: {
-    eyebrow: "Your Technology Partner",
+    eyebrow: "Web, Software & SEO in Kailali",
     heading: {
       text: "Your Technology Partner for Web, Software & ",
       highlight: "Digital Growth.",
     } satisfies HeadingCopy,
     intro:
-      "We build modern websites, powerful software and smart digital solutions to help your business grow in the digital world.",
+      "From Lamki, Kailali, we build modern websites, powerful software and smart digital solutions to help your business grow in the digital world.",
     primary: { label: "Explore Our Services", href: "/services" },
     secondary: { label: "See Our Work", href: "/projects" },
     image: {

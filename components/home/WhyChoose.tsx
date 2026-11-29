@@ -16,7 +16,7 @@ export function WhyChoose() {
           <div className="lg:pr-6">
             <EyebrowPill tone="panel">{copy.eyebrow}</EyebrowPill>
             <h2 id="why-title" className="mt-4 text-3xl font-bold tracking-[-0.01em] text-secondary-900">
-              {copy.heading[0]}
+              {copy.heading[0]}{" "}
               <br />
               {copy.heading[1]}
             </h2>

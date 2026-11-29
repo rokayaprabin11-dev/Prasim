@@ -45,6 +45,11 @@ const markdown = new Marked({
   gfm: true,
   breaks: true,
   renderer: {
+    // The page title is the only <h1>: a "# " heading inside a post becomes <h2>.
+    heading({ tokens, depth }) {
+      const level = Math.max(2, depth);
+      return `<h${level}>${this.parser.parseInline(tokens)}</h${level}>\n`;
+    },
     checkbox({ checked }) {
       return `<span class="task-box${checked ? " is-checked" : ""}" aria-hidden="true"></span>`;
     },

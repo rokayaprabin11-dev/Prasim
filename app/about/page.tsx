@@ -40,7 +40,7 @@ export default function AboutPage() {
           <div>
             <EyebrowLines className="justify-start">{story.eyebrow}</EyebrowLines>
             <h2 id="story-title" className="mt-3 text-3xl font-bold tracking-[-0.01em] text-secondary-900 sm:text-4xl">
-              {story.heading[0]}
+              {story.heading[0]}{" "}
               <br />
               {story.heading[1]}
             </h2>
@@ -80,7 +80,7 @@ export default function AboutPage() {
           <div>
             <EyebrowPill>{why.eyebrow}</EyebrowPill>
             <h2 id="why-title" className="mt-4 text-3xl font-bold tracking-[-0.01em] text-secondary-900 sm:text-4xl">
-              {why.heading[0]}
+              {why.heading[0]}{" "}
               <br />
               {why.heading[1]}
             </h2>

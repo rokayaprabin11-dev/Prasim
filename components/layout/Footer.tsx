@@ -35,9 +35,9 @@ export function Footer() {
         </div>
 
         <nav aria-labelledby="footer-links">
-          <h2 id="footer-links" className="text-base font-bold text-white">
+          <p id="footer-links" className="text-base font-bold text-white">
             Quick Links
-          </h2>
+          </p>
           <ul className="mt-3 space-y-0.5 text-[0.95rem] font-medium text-white">
             {links.map((item) => {
               const Icon = navIcons[item.href] ?? House;
@@ -54,9 +54,9 @@ export function Footer() {
         </nav>
 
         <nav aria-labelledby="footer-services">
-          <h2 id="footer-services" className="text-base font-bold text-white">
+          <p id="footer-services" className="text-base font-bold text-white">
             Our Services
-          </h2>
+          </p>
           <ul className="mt-3 space-y-0.5 text-[0.95rem] font-medium text-white">
             {services.map((s) => (
               <li key={s.slug}>
@@ -70,7 +70,7 @@ export function Footer() {
         </nav>
 
         <div>
-          <h2 className="text-base font-bold text-white">Get in Touch</h2>
+          <p className="text-base font-bold text-white">Get in Touch</p>
           <address className="mt-3 space-y-0.5 text-[0.95rem] font-medium text-white not-italic">
             <p className="flex min-h-9 items-center gap-3">
               <MapPin aria-hidden="true" className="size-[18px] shrink-0 fill-white text-footer" strokeWidth={1.75} />
