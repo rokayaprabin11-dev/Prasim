@@ -25,10 +25,11 @@ npm run lint
 
 | Variable | Required | What it is |
 |---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | Yes (production) | Public URL without a trailing slash, e.g. `https://prasim.vercel.app`. Used for canonical URLs, the sitemap, robots.txt, share images and structured data. Change it when you move to your own domain. |
 | `RESEND_API_KEY` | Yes | API key from [resend.com](https://resend.com/api-keys) |
 | `CONTACT_TO_EMAIL` | Yes | The inbox that receives contact form messages |
 | `RESEND_SEGMENT_ID` | No | Resend segment for the blog newsletter (Resend → Audience → Segments). The newsletter box on `/blog` only appears once this is set; until then the CTA banner shows instead. |
-| `CONTACT_FROM_EMAIL` | No | Verified sender, e.g. `Prasim Tech <website@prasimtech.com>`. Leave empty to use Resend's test sender, which only delivers to your own Resend account email. Verify the domain in Resend before launch. |
+| `CONTACT_FROM_EMAIL` | No | Verified sender, e.g. `Prasim Tech <website@yourdomain.com>`. Leave empty to use Resend's test sender, which only delivers to your own Resend account email. Verify the domain in Resend before launch. |
 
 Without the two required variables the form still renders. Submitting it shows a friendly error
 with the email address, and the server logs the missing configuration.
@@ -126,6 +127,7 @@ buttons, green text, banners and backgrounds. They are contrast-checked; see sec
    `npm run build`) are correct.
 3. Under **Settings → Environment Variables**, add `RESEND_API_KEY`, `CONTACT_TO_EMAIL` and (once
    the domain is verified in Resend) `CONTACT_FROM_EMAIL`.
-4. Add the custom domain under **Settings → Domains**. If it isn't `prasimtech.com`, change
-   `site.url` in `content/site.ts`, because canonical URLs, the sitemap and structured data are built from it.
+4. Add `NEXT_PUBLIC_SITE_URL` = `https://prasim.vercel.app` (Production). If you later add your own
+   domain under **Settings → Domains**, change this variable to it and redeploy: canonical URLs,
+   the sitemap and structured data are all built from it.
 5. After the first deploy, submit `https://<domain>/sitemap.xml` in Google Search Console.

@@ -17,6 +17,20 @@ export type NavItem = {
   requiresTestimonials?: boolean;
 };
 
+/**
+ * Public site URL, from NEXT_PUBLIC_SITE_URL (set in Vercel → Settings →
+ * Environment Variables, and in .env.local). Used for metadataBase, canonical
+ * URLs, the sitemap, robots.txt, share images and JSON-LD. Falls back to
+ * Vercel's production URL, then to localhost for local builds.
+ */
+function resolveSiteUrl(): string {
+  const raw =
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "") ||
+    "http://localhost:3000";
+  return raw.replace(/\/+$/, "");
+}
+
 export const site = {
   name: "Prasim Tech",
   tagline: "Innovate · Build · Grow",
@@ -24,8 +38,7 @@ export const site = {
   founder: "Prabin Rokaya",
   founderRole: "Full-stack developer",
 
-  // TODO(Prabin): confirm the production domain before launch (used for canonical URLs and SEO).
-  url: "https://prasimtech.com",
+  url: resolveSiteUrl(),
 
   location: "Lamkichuha-06, Kailali, Nepal",
   address: {
@@ -37,7 +50,7 @@ export const site = {
   },
 
   phone: "+977 9768599327",
-  // TODO(Prabin): switch to an address on your own domain (e.g. info@prasimtech.com) once it exists.
+  // TODO(Prabin): switch to an address on your own domain once you have one.
   email: "rokayaprabin24@gmail.com",
   hours: "Sun–Fri, 9:00 AM – 6:00 PM (NST)", // TODO(Prabin): confirm (mockups say Mon–Sat)
 

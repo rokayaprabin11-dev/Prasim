@@ -28,7 +28,7 @@ const schema = z.object({
  * Contact form handler. Env vars (see README):
  *   RESEND_API_KEY      Resend API key
  *   CONTACT_TO_EMAIL    where messages are delivered
- *   CONTACT_FROM_EMAIL  optional verified sender, e.g. "Prasim Tech <website@prasimtech.com>"
+ *   CONTACT_FROM_EMAIL  optional verified sender, e.g. "Prasim Tech <website@yourdomain.com>"
  */
 export async function sendContactMessage(_prev: ContactState, formData: FormData): Promise<ContactState> {
   const raw = {
@@ -61,7 +61,7 @@ export async function sendContactMessage(_prev: ContactState, formData: FormData
   }
 
   const { name, email, subject, message } = parsed.data;
-  // TODO(Prabin): verify prasimtech.com in Resend and set CONTACT_FROM_EMAIL.
+  // TODO(Prabin): verify your domain in Resend and set CONTACT_FROM_EMAIL.
   // Until then Resend's test sender only delivers to your own Resend account email.
   const from = process.env.CONTACT_FROM_EMAIL || "Prasim Tech Website <onboarding@resend.dev>";
 
