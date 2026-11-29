@@ -41,7 +41,7 @@ export function ContactForm({ copy, services, emailFallback, defaultSubject }: P
   const values = state.values ?? {};
 
   const fieldClass = (field: ContactField) =>
-    `mt-1.5 block w-full rounded-xl border bg-surface px-4 py-3 text-base text-secondary-900 placeholder:text-neutral-600 focus:border-secondary-900 ${
+    `mt-1.5 block w-full rounded-xl border bg-neutral-50 px-4 py-3 text-base text-secondary-900 placeholder:text-neutral-600 focus:border-secondary-900 ${
       errors[field] ? "border-2 border-secondary-900" : "border-neutral-300"
     }`;
 
@@ -150,7 +150,7 @@ export function ContactForm({ copy, services, emailFallback, defaultSubject }: P
         <textarea
           id="message"
           name="message"
-          rows={5}
+          rows={4}
           required
           defaultValue={values.message}
           aria-invalid={errors.message ? true : undefined}
@@ -173,7 +173,7 @@ export function ContactForm({ copy, services, emailFallback, defaultSubject }: P
       <button
         type="submit"
         disabled={pending}
-        className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-btn px-8 font-semibold text-on-btn transition-colors hover:bg-btn-hover disabled:cursor-wait disabled:opacity-80 sm:w-auto"
+        className="mx-auto flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-btn px-10 font-semibold text-on-btn transition-colors hover:bg-btn-hover disabled:cursor-wait disabled:opacity-80 sm:w-auto"
       >
         <Send aria-hidden="true" className="size-4" />
         {pending ? copy.sending : copy.submit}

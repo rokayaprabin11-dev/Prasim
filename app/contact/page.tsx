@@ -23,12 +23,12 @@ export const metadata: Metadata = pageMetadata({
 
 function InfoCard({ icon: Icon, title, children }: { icon: LucideIcon; title: string; children: ReactNode }) {
   return (
-    <li className="flex items-center gap-4 rounded-2xl border border-neutral-200 bg-surface p-4 shadow-sm sm:p-5">
-      <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-primary-50 text-accent-text">
-        <Icon aria-hidden="true" className="size-6" />
+    <li className="flex items-center gap-4 rounded-2xl border border-neutral-200 bg-surface px-4 py-3.5 shadow-sm sm:px-5">
+      <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-primary-100 text-accent-text">
+        <Icon aria-hidden="true" className="size-7 fill-accent-text text-primary-100" strokeWidth={1.5} />
       </span>
       <div className="min-w-0">
-        <h3 className="font-bold text-secondary-900">{title}</h3>
+        <h3 className="text-lg font-bold text-secondary-900">{title}</h3>
         {children}
       </div>
     </li>
@@ -56,7 +56,7 @@ export default function ContactPage() {
               <span className="text-sm text-neutral-700">{site.promises.consultationNote}</span>
             </span>
           </li>
-          <li className="flex items-center gap-3">
+          <li className="flex items-center gap-3 sm:border-l sm:border-neutral-300 sm:pl-8">
             <Zap aria-hidden="true" className="size-8 text-secondary-900" strokeWidth={1.75} />
             <span>
               <span className="block font-bold text-secondary-900">{info.responseTitle}</span>
@@ -66,13 +66,13 @@ export default function ContactPage() {
         </ul>
       </PageHero>
 
-      <section aria-label="Contact details and form" className="py-8 lg:py-12">
+      <section aria-label="Contact details and form" className="pt-4 pb-8 lg:pt-6 lg:pb-10">
         <Container className="grid gap-10 lg:grid-cols-[1fr_1.35fr] lg:gap-12">
           <div>
             <EyebrowLines className="justify-start">{info.eyebrow}</EyebrowLines>
-            <h2 className="mt-3 text-3xl font-bold tracking-[-0.01em] text-secondary-900">{info.heading}</h2>
+            <h2 className="mt-2 text-3xl font-bold tracking-[-0.01em] text-secondary-900 lg:text-4xl">{info.heading}</h2>
             <p className="mt-2 text-neutral-700">{info.intro}</p>
-            <ul className="mt-6 space-y-4">
+            <ul className="mt-5 space-y-3">
               <InfoCard icon={Phone} title={info.phoneTitle}>
                 <a href={phoneHref} className="font-semibold text-secondary-900 underline-offset-4 hover:underline">
                   {site.phone}
@@ -96,7 +96,7 @@ export default function ContactPage() {
                 <p className="text-sm text-neutral-700">{info.officeNote}</p>
               </InfoCard>
               <InfoCard icon={Users} title={info.followTitle}>
-                <SocialIcons className="-ml-2.5" linkClassName="text-secondary-900 hover:bg-primary-50" />
+                <SocialIcons className="mt-1 gap-2" linkClassName="bg-btn-navy text-on-btn-navy hover:bg-btn-navy-hover [&>svg]:size-[18px]" />
               </InfoCard>
             </ul>
           </div>
@@ -106,7 +106,7 @@ export default function ContactPage() {
             className="rounded-3xl border border-neutral-200 bg-surface p-6 shadow-lg sm:p-8"
           >
             <EyebrowLines className="justify-start">{form.eyebrow}</EyebrowLines>
-            <h2 className="mt-3 text-3xl font-bold tracking-[-0.01em] text-secondary-900">{form.heading}</h2>
+            <h2 className="mt-2 text-3xl font-bold tracking-[-0.01em] text-secondary-900 lg:text-4xl">{form.heading}</h2>
             <p className="mt-2 mb-6 text-neutral-700">{form.intro}</p>
             <Suspense fallback={<ContactForm {...formProps} />}>
               <ContactFormWithParams {...formProps} />
