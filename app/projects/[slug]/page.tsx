@@ -104,7 +104,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/projects/[sl
         </Container>
       </section>
 
-      <section aria-label="Case study" className="py-12 lg:py-16">
+      <section aria-label="Case study" className="py-8 lg:py-12">
         <Container className="grid gap-10 lg:grid-cols-[1fr_20rem] lg:gap-16">
           <div className="max-w-3xl space-y-10">
             {project.problem && (

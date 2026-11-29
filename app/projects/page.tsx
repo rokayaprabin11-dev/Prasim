@@ -28,7 +28,7 @@ export default function ProjectsPage() {
       <BreadcrumbJsonLd items={[{ name: "Projects", path: "/projects" }]} />
       <PageHero {...projectsPage.hero} />
 
-      <section aria-labelledby="all-projects-title" className="py-12 lg:py-16">
+      <section aria-labelledby="all-projects-title" className="py-8 lg:py-12">
         <Container>
           <h2 id="all-projects-title" className="sr-only">
             {projectsPage.allLabel}

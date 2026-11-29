@@ -27,7 +27,7 @@ export default function AboutPage() {
       <BreadcrumbJsonLd items={[{ name: "About", path: "/about" }]} />
       <PageHero {...aboutPage.hero} />
 
-      <section id="our-story" aria-labelledby="story-title" className="py-12 lg:py-16" data-reveal>
+      <section id="our-story" aria-labelledby="story-title" className="py-8 lg:py-12" data-reveal>
         <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
           <SmartImage
             src={story.image.src}
@@ -74,7 +74,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section aria-labelledby="why-title" className="py-12 lg:py-16" data-reveal>
+      <section aria-labelledby="why-title" className="py-8 lg:py-12" data-reveal>
         <Container className="grid items-center gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-14">
           <div>
             <EyebrowPill>{why.eyebrow}</EyebrowPill>

@@ -26,8 +26,8 @@ export default function ServicesPage() {
       <BreadcrumbJsonLd items={[{ name: "Services", path: "/services" }]} />
       <PageHero {...servicesPage.hero} />
 
-      <section aria-label="Services" className="py-12 lg:py-16">
-        <Container className="space-y-8">
+      <section aria-label="Services" className="py-8 lg:py-10">
+        <Container className="space-y-6">
           {services.map((service, i) => {
             const imageFirst = i % 2 === 0;
             return (
@@ -36,7 +36,7 @@ export default function ServicesPage() {
                 id={service.slug}
                 aria-labelledby={`${service.slug}-title`}
                 data-reveal
-                className={`grid items-center gap-8 overflow-hidden rounded-3xl border border-neutral-200 p-6 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-10 ${
+                className={`grid items-center gap-6 overflow-hidden rounded-3xl border border-neutral-200 p-5 sm:p-6 lg:gap-10 lg:p-6 ${imageFirst ? "lg:grid-cols-[1fr_1.75fr]" : "lg:grid-cols-[1.75fr_1fr]"} ${
                   imageFirst ? "bg-linear-to-r from-secondary-50 to-page" : "bg-linear-to-l from-primary-50 to-page"
                 }`}
               >
@@ -45,7 +45,7 @@ export default function ServicesPage() {
                   alt={service.image.alt}
                   aspect="16 / 9"
                   fit="contain"
-                  sizes="(min-width: 1024px) 560px, 100vw"
+                  sizes="(min-width: 1024px) 520px, 100vw"
                   className={`rounded-2xl ${imageFirst ? "" : "lg:order-last"}`}
                 />
                 <div>
@@ -55,12 +55,12 @@ export default function ServicesPage() {
                   </p>
                   <h2
                     id={`${service.slug}-title`}
-                    className="mt-4 text-2xl font-extrabold tracking-tight text-secondary-900 sm:text-3xl"
+                    className="mt-3 text-2xl font-extrabold tracking-tight text-secondary-900 sm:text-[1.75rem]"
                   >
                     {service.headline}
                   </h2>
                   <p className="mt-3 text-base leading-relaxed text-neutral-700 sm:text-lg">{service.description}</p>
-                  <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
+                  <ul className="mt-4 grid gap-2 sm:grid-cols-2">
                     {service.features.map((feature) => (
                       <li key={feature} className="flex items-center gap-2.5 text-[0.95rem] font-medium text-secondary-900">
                         <CircleCheck aria-hidden="true" className="size-5 shrink-0 fill-brand text-white" />
@@ -71,7 +71,7 @@ export default function ServicesPage() {
                   <ButtonLink
                     href={`/contact?service=${service.slug}#contact-form`}
                     variant="outline"
-                    className="mt-7"
+                    className="mt-5"
                     aria-label={`${servicesPage.askLabel}: ${service.title}`}
                   >
                     {servicesPage.askLabel}
@@ -83,7 +83,7 @@ export default function ServicesPage() {
         </Container>
       </section>
 
-      <section aria-labelledby="process-title" className="py-12 lg:py-16" data-reveal>
+      <section aria-labelledby="process-title" className="py-8 lg:py-12" data-reveal>
         <Container>
           <EyebrowLines>{servicesPage.process.eyebrow}</EyebrowLines>
           <h2

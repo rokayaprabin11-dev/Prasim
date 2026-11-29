@@ -66,7 +66,7 @@ export default function ContactPage() {
         </ul>
       </PageHero>
 
-      <section aria-label="Contact details and form" className="py-12 lg:py-16">
+      <section aria-label="Contact details and form" className="py-8 lg:py-12">
         <Container className="grid gap-10 lg:grid-cols-[1fr_1.35fr] lg:gap-12">
           <div>
             <EyebrowLines className="justify-start">{info.eyebrow}</EyebrowLines>

@@ -22,22 +22,22 @@ export function Hero() {
   const { hero } = home;
   return (
     <section aria-labelledby="hero-title" className="relative overflow-hidden bg-page">
-      {/* Desktop: the photo fills the section; its left side is calm, empty space. */}
-      <div className="absolute inset-0 hidden lg:block">
+      {/* Desktop: the photo sits on the right (as in the mockup) and fades into the page on its left edge. */}
+      <div className="absolute inset-y-0 right-0 hidden w-[58%] lg:block">
         <SmartImage
           src={hero.image.src}
           alt={hero.image.alt}
-          sizes="100vw"
+          sizes="58vw"
           priority
           className="h-full w-full"
-          imageClassName="object-[70%_center]"
+          imageClassName="object-[85%_75%]"
         />
-        <div aria-hidden="true" className="absolute inset-0 bg-linear-to-r from-page from-30% via-page/85 via-45% to-transparent to-70%" />
+        <div aria-hidden="true" className="absolute inset-0 bg-linear-to-r from-page via-page/60 via-15% to-transparent to-40%" />
       </div>
-      <WaveLeft className="-left-6 top-0 h-full w-40" />
+      <WaveLeft className="-left-6 top-0 h-full w-48" />
       <WaveRight className="right-0 bottom-0 h-24 w-80" />
 
-      <Container className="relative grid items-center gap-10 py-14 lg:min-h-[560px] lg:grid-cols-[1.15fr_1fr] lg:py-20">
+      <Container className="relative grid items-center gap-10 py-14 lg:min-h-[500px] lg:grid-cols-[1.15fr_1fr] lg:py-14">
         <div className="max-w-2xl">
           <EyebrowPill>{hero.eyebrow}</EyebrowPill>
           <h1

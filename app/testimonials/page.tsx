@@ -35,7 +35,7 @@ export default function TestimonialsPage() {
       <BreadcrumbJsonLd items={[{ name: "Testimonials", path: "/testimonials" }]} />
       <PageHero {...testimonialsPage.hero} />
 
-      <section aria-labelledby="feedback-title" className="py-12 lg:py-16">
+      <section aria-labelledby="feedback-title" className="py-8 lg:py-12">
         <Container>
           <EyebrowLines>{list.eyebrow}</EyebrowLines>
           <h2

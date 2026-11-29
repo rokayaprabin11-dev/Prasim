@@ -8,7 +8,7 @@ import { projects } from "@/content/projects";
 export function ProjectsPreview() {
   const copy = home.projects;
   return (
-    <section aria-labelledby="projects-title" className="py-16 lg:py-20" data-reveal>
+    <section aria-labelledby="projects-title" className="py-8 lg:py-10" data-reveal>
       <Container>
         <div className="grid items-end gap-5 lg:grid-cols-[1fr_auto_1fr]">
           <div className="hidden lg:block" />
@@ -25,7 +25,7 @@ export function ProjectsPreview() {
           </div>
         </div>
 
-        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {projects.slice(0, 4).map((project) => (
             <li key={project.slug}>
               <ProjectCard project={project} />

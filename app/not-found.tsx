@@ -15,7 +15,7 @@ export default function NotFound() {
   return (
     <>
       <title>{`${notFoundPage.title} | ${site.name}`}</title>
-      <section aria-labelledby="page-title" className="relative overflow-hidden bg-page py-12 lg:py-16">
+      <section aria-labelledby="page-title" className="relative overflow-hidden bg-page py-8 lg:py-12">
         <WaveLeft className="-left-6 top-0 h-full w-40" />
         <WaveRight className="right-0 bottom-0 h-24 w-80" />
         <Container className="relative grid items-center gap-10 lg:grid-cols-2">

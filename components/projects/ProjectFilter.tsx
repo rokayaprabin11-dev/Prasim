@@ -49,7 +49,7 @@ export function ProjectFilter({
       <p role="status" className="sr-only">
         Showing {visible.length} {visible.length === 1 ? "project" : "projects"}
       </p>
-      <ul className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+      <ul className="mt-8 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
         {visible.map((item) => (
           <li key={item.key}>{item.card}</li>
         ))}
