@@ -7,7 +7,6 @@ import { SocialIcons } from "@/components/ui/SocialIcons";
 import { emailHref, mainNav, phoneHref, site } from "@/content/site";
 import { services } from "@/content/services";
 import { publishedTestimonials } from "@/content/testimonials";
-import { getPosts } from "@/lib/blog";
 import { CurrentYear } from "./CurrentYear";
 import { FooterMountains } from "@/components/ui/Decor";
 
@@ -23,11 +22,7 @@ const navIcons: Record<string, LucideIcon> = {
 
 // Footer stays navy in both themes: bg-footer + text-on-footer (9.1:1).
 export function Footer() {
-  const hasPosts = getPosts().length > 0;
-  const links = mainNav.filter(
-    (item) =>
-      (!item.requiresTestimonials || publishedTestimonials.length > 0) && (!item.requiresPosts || hasPosts),
-  );
+  const links = mainNav.filter((item) => !item.requiresTestimonials || publishedTestimonials.length > 0);
   const linkClass = "inline-flex min-h-11 items-center gap-3 underline-offset-4 transition-colors hover:text-primary-200 hover:underline sm:min-h-9";
 
   return (

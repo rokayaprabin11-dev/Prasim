@@ -84,8 +84,8 @@ Write the article here. Start sections with `##` (the title is already the page 
 ```
 
 - The listing shows 6 posts per page; `/blog/page/2` and so on appear automatically.
-- Set `draft: false` to publish. The Blog link appears in the header and footer, and the post
-  is added to the sitemap, as soon as at least one post is published. Until then `/blog` is a 404.
+- Set `draft: false` to publish. "Blog" is always in the header and footer; until a post is
+  published, `/blog` shows an "Articles coming soon" message (hidden from Google, not in the sitemap).
 - `content/blog/website-launch-checklist.md` is an example draft. Edit it in your own words or delete it.
 - The build fails with a clear message if a post is missing `title`, `description`, `date` or `category`.
 

@@ -2,17 +2,12 @@ import { Suspense } from "react";
 import { mainNav, quoteCta } from "@/content/site";
 import { services } from "@/content/services";
 import { publishedTestimonials } from "@/content/testimonials";
-import { getPosts } from "@/lib/blog";
 import { HeaderNav, type HeaderNavProps } from "./HeaderNav";
 
 export function Header() {
   const props: HeaderNavProps = {
     // "Testimonials" only appears once there is at least one published quote.
-    items: mainNav.filter(
-      (item) =>
-        (!item.requiresTestimonials || publishedTestimonials.length > 0) &&
-        (!item.requiresPosts || getPosts().length > 0),
-    ),
+    items: mainNav.filter((item) => !item.requiresTestimonials || publishedTestimonials.length > 0),
     services: services.map(({ slug, shortTitle, icon }) => ({ slug, shortTitle, icon })),
     quote: quoteCta,
   };

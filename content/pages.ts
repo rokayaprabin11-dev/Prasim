@@ -167,6 +167,11 @@ export const blogPage = {
     intro: "Explore the latest updates, tech tips, and helpful guides from Prasim Tech.",
   },
   listLabel: "Articles",
+  empty: {
+    title: "Articles coming soon",
+    text: "We're writing our first guides on websites, SEO, software and apps. In the meantime, have a question about your project?",
+    button: { label: "Contact Us", href: "/contact" },
+  },
   readMore: "Read article",
   minRead: "min read",
   pagination: {
