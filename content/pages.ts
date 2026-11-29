@@ -13,6 +13,7 @@ export const servicesPage = {
     eyebrow: "Our Services",
     heading: { text: "Our ", highlight: "Services" } satisfies HeadingCopy,
     intro: "Comprehensive technology solutions to help your business grow, innovate and succeed.",
+    divider: true,
     image: { src: "/images/hero/services-hero.webp", alt: "", focus: "100% 50%" },
   },
   /** Button on each service row; links to the contact form with the service preselected. */

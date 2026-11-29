@@ -62,7 +62,7 @@ function HeaderNavInner({ items, services, quote, pathname }: HeaderNavProps & {
   }, [servicesOpen]);
 
   return (
-    <div className="mx-auto flex h-20 w-full max-w-[96rem] items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
+    <div className="mx-auto flex h-20 xl:h-24 w-full max-w-[96rem] items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
       <Logo onNavigate={closeAll} />
 
       {/* Desktop navigation */}
@@ -70,7 +70,7 @@ function HeaderNavInner({ items, services, quote, pathname }: HeaderNavProps & {
         <ul className="flex items-center gap-1 xl:gap-2">
           {items.map((item) => {
             const active = isActive(pathname, item.href);
-            const linkClass = `relative inline-flex min-h-11 items-center px-3 text-[0.95rem] font-semibold text-secondary-900 transition-colors hover:text-accent-text ${
+            const linkClass = `relative inline-flex min-h-11 items-center px-3 text-[0.95rem] font-semibold xl:text-base text-secondary-900 transition-colors hover:text-accent-text ${
               active ? "after:absolute after:inset-x-3 after:bottom-1.5 after:h-0.5 after:rounded-full after:bg-brand" : ""
             }`;
 

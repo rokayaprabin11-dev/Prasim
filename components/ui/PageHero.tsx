@@ -15,10 +15,12 @@ type Props = {
   action?: { label: string; href: string };
   /** Extra content under the intro (e.g. badges on Contact). */
   children?: ReactNode;
+  /** Short green line under the intro (Services mockup). */
+  divider?: boolean;
 };
 
 // Inner-page hero: text on the left, photo on the right fading into the page.
-export function PageHero({ eyebrow, heading, intro, image, action, children }: Props) {
+export function PageHero({ eyebrow, heading, intro, image, action, children, divider }: Props) {
   return (
     <section aria-labelledby="page-title" className="relative flex flex-col overflow-hidden bg-page">
       <div className="absolute inset-y-0 right-0 hidden w-[62%] lg:block">
@@ -35,16 +37,17 @@ export function PageHero({ eyebrow, heading, intro, image, action, children }: P
 
       <Container className="relative z-10 order-first flex items-center pt-12 pb-10 sm:pt-14 lg:min-h-[400px] lg:pt-14 lg:pb-20">
         <div className="max-w-xl lg:max-w-[48%]">
-          <EyebrowPill>{eyebrow}</EyebrowPill>
+          <EyebrowPill size="lg">{eyebrow}</EyebrowPill>
           <h1
             id="page-title"
-            className="mt-4 text-4xl leading-[1.1] font-extrabold tracking-tight text-secondary-900 sm:text-5xl lg:text-[2.9rem] xl:text-[3.25rem]"
+            className="mt-4 text-[2.6rem] leading-[1.05] font-extrabold tracking-tight text-secondary-900 sm:text-5xl lg:text-[3.4rem] xl:text-[4.25rem]"
           >
             {heading.text}
             {heading.highlight && <span className="text-accent-heading">{heading.highlight}</span>}
             {heading.after}
           </h1>
-          <p className="mt-5 text-lg leading-relaxed font-medium text-neutral-800">{intro}</p>
+          <p className="mt-5 text-lg leading-relaxed font-medium text-neutral-800 xl:text-xl">{intro}</p>
+          {divider && <span aria-hidden="true" className="mt-5 block h-1 w-20 rounded-full bg-brand" />}
           {children}
           {action && (
             <ButtonLink href={action.href} className="mt-7">
