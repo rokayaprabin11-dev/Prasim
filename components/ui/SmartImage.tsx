@@ -28,9 +28,20 @@ type Props = {
   priority?: boolean;
   className?: string;
   imageClassName?: string;
+  /** "contain" for illustrations that must not be cropped. */
+  fit?: "cover" | "contain";
 };
 
-export function SmartImage({ src, alt, aspect, sizes, priority, className = "", imageClassName = "" }: Props) {
+export function SmartImage({
+  src,
+  alt,
+  aspect,
+  sizes,
+  priority,
+  className = "",
+  imageClassName = "",
+  fit = "cover",
+}: Props) {
   const resolved = resolveSrc(src);
   const boxStyle = aspect ? { aspectRatio: aspect } : undefined;
 
@@ -60,7 +71,7 @@ export function SmartImage({ src, alt, aspect, sizes, priority, className = "", 
         sizes={sizes}
         priority={priority}
         unoptimized={resolved.endsWith(".svg")}
-        className={`object-cover ${imageClassName}`}
+        className={`${fit === "contain" ? "object-contain" : "object-cover"} ${imageClassName}`}
       />
     </div>
   );
