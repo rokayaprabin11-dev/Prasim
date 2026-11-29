@@ -27,8 +27,8 @@ export default function AboutPage() {
       <BreadcrumbJsonLd items={[{ name: "About", path: "/about" }]} />
       <PageHero {...aboutPage.hero} />
 
-      <section id="our-story" aria-labelledby="story-title" className="py-8 lg:py-12" data-reveal>
-        <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+      <section id="our-story" aria-labelledby="story-title" className="py-6 lg:py-8" data-reveal>
+        <Container className="grid items-center gap-8 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
           <SmartImage
             src={story.image.src}
             alt={story.image.alt}
@@ -44,7 +44,7 @@ export default function AboutPage() {
               {story.heading[1]}
             </h2>
             {story.paragraphs.map((p) => (
-              <p key={p} className="mt-4 text-lg leading-relaxed text-neutral-700">
+              <p key={p} className="mt-3 text-lg leading-snug font-medium text-neutral-800">
                 {p}
               </p>
             ))}
@@ -60,13 +60,13 @@ export default function AboutPage() {
               return (
                 <li
                   key={pillar.title}
-                  className="flex flex-col items-center rounded-2xl border border-neutral-200 bg-surface p-7 text-center shadow-sm"
+                  className="flex flex-col items-center rounded-2xl border border-primary-100 bg-linear-to-b from-primary-50 to-surface p-6 text-center shadow-sm"
                 >
-                  <span className="flex size-14 items-center justify-center rounded-full bg-primary-50 text-secondary-900">
-                    <Icon aria-hidden="true" className="size-7" strokeWidth={1.75} />
+                  <span className="flex size-16 items-center justify-center rounded-full bg-primary-100 text-secondary-900 shadow-sm">
+                    <Icon aria-hidden="true" className="size-8" strokeWidth={2.25} />
                   </span>
-                  <h2 className="mt-4 text-xl font-bold text-secondary-900">{pillar.title}</h2>
-                  <p className="mt-2 text-neutral-700">{pillar.text}</p>
+                  <h2 className="mt-3 text-2xl font-bold text-secondary-900">{pillar.title}</h2>
+                  <p className="mt-1.5 max-w-xs leading-snug font-medium text-neutral-800">{pillar.text}</p>
                 </li>
               );
             })}
@@ -74,7 +74,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section aria-labelledby="why-title" className="py-8 lg:py-12" data-reveal>
+      <section aria-labelledby="why-title" className="py-6 lg:py-8" data-reveal>
         <Container className="grid items-center gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-14">
           <div>
             <EyebrowPill>{why.eyebrow}</EyebrowPill>
@@ -83,10 +83,10 @@ export default function AboutPage() {
               <br />
               {why.heading[1]}
             </h2>
-            <p className="mt-4 text-lg leading-relaxed text-neutral-700">{why.intro}</p>
-            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+            <p className="mt-3 text-lg leading-snug font-medium text-neutral-800">{why.intro}</p>
+            <ul className="mt-5 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
               {why.points.map((point) => (
-                <li key={point} className="flex items-center gap-2.5 font-medium text-secondary-900">
+                <li key={point} className="flex items-center gap-2.5 text-base font-medium text-secondary-900 lg:text-lg">
                   <CircleCheck aria-hidden="true" className="size-5 shrink-0 fill-brand text-white" />
                   {point}
                 </li>
