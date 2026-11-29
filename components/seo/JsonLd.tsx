@@ -1,4 +1,4 @@
-import { emailHref, phoneHref, site } from "@/content/site";
+import { site } from "@/content/site";
 import { services } from "@/content/services";
 
 // Structured data (CLAUDE.md section 7). "<" is escaped so the JSON can't
@@ -14,9 +14,13 @@ export function JsonLd({ data }: { data: Record<string, unknown> }) {
 
 const absolute = (path: string) => new URL(path, site.url).toString();
 
-/** Home: ProfessionalService with the same NAP as the header, footer and Contact page. */
+/**
+ * Home: ProfessionalService (a LocalBusiness subtype). Name, address and phone
+ * are the same strings the footer and Contact page show (content/site.ts).
+ */
 export function OrganizationJsonLd() {
   const sameAs = Object.values(site.social).filter(Boolean);
+  const founderSameAs = [site.social.github, site.social.linkedin].filter(Boolean);
   return (
     <JsonLd
       data={{
@@ -25,21 +29,44 @@ export function OrganizationJsonLd() {
         "@id": absolute("/#organization"),
         name: site.name,
         slogan: site.tagline,
-        url: site.url,
+        description:
+          "Websites, custom software, mobile apps and SEO for businesses in Nepal, from Lamki, Kailali.",
+        url: absolute("/"),
         logo: absolute("/icon.png"),
         image: absolute("/opengraph-image"),
-        telephone: phoneHref.replace("tel:", ""),
-        email: emailHref.replace("mailto:", ""),
-        founder: { "@type": "Person", name: site.founder, jobTitle: site.founderRole },
+        telephone: site.phone,
+        email: site.email,
         address: {
           "@type": "PostalAddress",
-          addressLocality: site.address.locality,
-          addressRegion: site.address.region,
-          addressCountry: site.address.country,
-          // Town-level only (no exact coordinates), by choice.
           streetAddress: `${site.address.ward}, ${site.address.district}`,
+          addressLocality: site.address.locality,
+          addressRegion: site.address.regionFull,
+          addressCountry: site.address.country,
         },
-        areaServed: { "@type": "Country", name: "Nepal" },
+        geo: { "@type": "GeoCoordinates", latitude: site.geo.latitude, longitude: site.geo.longitude },
+        openingHoursSpecification: [
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: site.openingHours.days,
+            opens: site.openingHours.opens,
+            closes: site.openingHours.closes,
+          },
+        ],
+        areaServed: {
+          "@type": "AdministrativeArea",
+          name: site.address.districtFull,
+          containedInPlace: {
+            "@type": "AdministrativeArea",
+            name: site.address.regionFull,
+            containedInPlace: { "@type": "Country", name: "Nepal" },
+          },
+        },
+        founder: {
+          "@type": "Person",
+          name: site.founder,
+          jobTitle: site.founderRole,
+          ...(founderSameAs.length ? { sameAs: founderSameAs } : {}),
+        },
         knowsAbout: services.map((s) => s.title),
         ...(sameAs.length ? { sameAs } : {}),
       }}

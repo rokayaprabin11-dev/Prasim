@@ -46,13 +46,24 @@ export const site = {
     locality: "Lamkichuha",
     district: "Kailali",
     region: "Sudurpashchim",
+    regionFull: "Sudurpashchim Province",
+    districtFull: "Kailali District",
     country: "NP",
   },
+
+  /** Used only in Google's business data (JSON-LD). The Contact page map stays at town level. */
+  geo: { latitude: 28.666013593370423, longitude: 81.12260681015464 },
 
   phone: "+977 9768599327",
   // TODO(Prabin): switch to an address on your own domain once you have one.
   email: "rokayaprabin24@gmail.com",
-  hours: "Sun–Fri, 9:00 AM – 6:00 PM (NST)", // TODO(Prabin): confirm (mockups say Mon–Sat)
+  /** Opening hours: shown on the Contact page and used in Google's business data. */
+  openingHours: {
+    days: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    opens: "09:00",
+    closes: "18:00",
+  },
+  hours: "Sun–Fri, 9:00 AM – 6:00 PM (NST)", // must match openingHours above
 
   promises: {
     consultation: "Free consultation",
