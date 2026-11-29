@@ -14,14 +14,14 @@ export default function NotFound() {
   return (
     <>
       <title>{`${notFoundPage.title} | ${site.name}`}</title>
-      <section aria-labelledby="page-title" className="relative overflow-hidden bg-page py-10 lg:py-14">
+      <section aria-labelledby="page-title" className="relative overflow-hidden bg-page py-8 lg:py-10">
         <NotFoundBackdrop />
-        <Container className="relative grid items-center gap-10 lg:grid-cols-2">
+        <Container className="relative grid items-center gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-4">
           <div>
             {/* Big "404" with the green orbit swoosh and spark lines from the mockup. */}
             <p
               aria-hidden="true"
-              className="relative ml-6 inline-block text-[7.5rem] leading-[0.85] font-extrabold tracking-[-0.04em] text-secondary-900 sm:ml-10 sm:text-[10rem] lg:text-[11.5rem]"
+              className="relative ml-6 inline-block text-[7.5rem] leading-[0.85] font-extrabold tracking-[-0.04em] text-secondary-900 sm:ml-10 sm:text-[10rem] lg:text-[11.5rem] xl:text-[13.5rem]"
             >
               404
               <Swoosh404 />
@@ -29,13 +29,13 @@ export default function NotFound() {
             </p>
             <h1
               id="page-title"
-              className="mt-6 text-[2.6rem] leading-tight font-extrabold tracking-tight text-secondary-900 sm:text-5xl lg:text-[3.6rem]"
+              className="mt-6 text-[2.6rem] leading-tight font-extrabold tracking-tight text-secondary-900 sm:text-5xl lg:text-[3.6rem] xl:text-[4.4rem]"
             >
               {heading.text}
               <span className="text-accent-heading">{heading.highlight}</span>
             </h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-neutral-800">{notFoundPage.text}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <p className="mt-4 max-w-xl text-lg leading-relaxed font-medium text-neutral-800 xl:max-w-2xl xl:text-xl">{notFoundPage.text}</p>
+            <div className="mt-7 flex flex-wrap gap-3">
               <ButtonLink href="/" size="lg" icon={<House aria-hidden="true" className="size-5" />}>
                 {notFoundPage.home}
               </ButtonLink>
@@ -49,7 +49,7 @@ export default function NotFound() {
               alt={notFoundPage.image.alt}
               aspect="4 / 3"
               fit="contain"
-              sizes="(min-width: 1024px) 600px, 100vw"
+              sizes="(min-width: 1024px) 800px, 100vw"
               priority
               className="relative"
             />
@@ -57,11 +57,11 @@ export default function NotFound() {
         </Container>
       </section>
 
-      <section aria-labelledby="help-title" className="pb-14">
+      <section aria-labelledby="help-title" className="pb-10">
         <Container>
-          <div className="grid items-center gap-6 rounded-3xl bg-primary-50 p-6 sm:p-8 lg:grid-cols-[1.2fr_auto_1.6fr] lg:gap-10">
+          <div className="grid items-center gap-6 rounded-3xl bg-primary-50 p-6 sm:p-8 lg:grid-cols-[auto_auto_1fr] lg:gap-8 xl:gap-10">
             <div className="flex items-center gap-4">
-              <Lightbulb aria-hidden="true" className="size-10 shrink-0 text-accent-text" strokeWidth={1.5} />
+              <Lightbulb aria-hidden="true" className="size-12 shrink-0 text-accent-text" strokeWidth={1.5} />
               <div>
                 <h2 id="help-title" className="text-xl font-bold text-secondary-900">
                   {help.title}
@@ -76,12 +76,12 @@ export default function NotFound() {
               <h2 id="explore-title" className="font-bold text-secondary-900">
                 {help.servicesTitle}
               </h2>
-              <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
+              <ul className="mt-1 flex flex-wrap gap-x-5 gap-y-1 xl:flex-nowrap">
                 {services.map((s) => (
                   <li key={s.slug}>
                     <Link
                       href={`/services#${s.slug}`}
-                      className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-secondary-900 underline-offset-4 hover:underline"
+                      className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold whitespace-nowrap text-secondary-900 underline-offset-4 hover:underline"
                     >
                       <ServiceIcon name={s.icon} set="menu" className="size-4 text-accent-text" />
                       {s.shortTitle}
