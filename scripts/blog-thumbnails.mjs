@@ -86,7 +86,7 @@ const plant = (x, y, s = 1) => `
 
 const posts = {
   // 1. Local SEO: phone with a map, big pin, review card, small shop
-  "local-seo-banepa-kavre": frame(`
+  "local-seo-kailali": frame(`
     ${plant(1330, 560, 1.05)}
     <!-- shop -->
     <g filter="url(#sh)">

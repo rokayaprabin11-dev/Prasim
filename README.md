@@ -77,7 +77,7 @@ date: 2026-12-01          # YYYY-MM-DD
 updated: 2026-12-10       # optional
 category: "SEO"           # used for the filter chips
 tags: ["SEO", "Local business"]                 # optional, shown under the article
-keywords: ["local SEO Banepa", "Google Maps Kavre"]  # optional, SEO only (not shown)
+keywords: ["local SEO Kailali", "Google Maps Dhangadhi"]  # optional, SEO only (not shown)
 cover:                    # optional, 1600x900 WebP
   src: /images/blog/post-title.webp
   alt: "What the image shows"
