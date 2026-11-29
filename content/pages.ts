@@ -7,7 +7,7 @@ export const servicesPage = {
   meta: {
     title: "Services: Web Development, SEO, Custom Software & Mobile Apps",
     description:
-      "Websites and web apps, SEO and digital marketing, custom software and Flutter mobile apps for businesses in Nepal, from Prasim Tech in Banepa.",
+      "Websites and web apps, SEO and digital marketing, custom software and Flutter mobile apps for businesses in Nepal, from Prasim Tech in Lamki, Kailali.",
   },
   hero: {
     eyebrow: "Our Services",
@@ -33,7 +33,7 @@ export const aboutPage = {
   meta: {
     title: "About Us",
     description:
-      "Prasim Tech is a tech studio in Banepa, Kavre, founded by full-stack developer Prabin Rokaya. You work directly with the developer building your project.",
+      "Prasim Tech is a tech studio in Lamki, Kailali, founded by full-stack developer Prabin Rokaya. You work directly with the developer building your project.",
   },
   hero: {
     eyebrow: "About Prasim Tech",
@@ -43,7 +43,7 @@ export const aboutPage = {
       after: " Tomorrow",
     } satisfies HeadingCopy,
     intro:
-      "At Prasim Tech, we turn ideas into practical digital solutions. Prasim Tech was founded by Prabin Rokaya, a full-stack developer from Banepa, so you always work directly with the person building your project.",
+      "At Prasim Tech, we turn ideas into practical digital solutions. Prasim Tech was founded by Prabin Rokaya, a full-stack developer from Lamki, Kailali, so you always work directly with the person building your project.",
     action: { label: "Get to Know Us", href: "#our-story" },
     image: { src: "/images/hero/about-hero.webp", alt: "", focus: "75% 50%" },
   },
@@ -159,7 +159,7 @@ export const blogPage = {
   meta: {
     title: "Blog: Websites, SEO & Software Tips",
     description:
-      "Tech tips and practical guides on websites, SEO, custom software and mobile apps for businesses in Nepal, from Prasim Tech in Banepa.",
+      "Tech tips and practical guides on websites, SEO, custom software and mobile apps for businesses in Nepal, from Prasim Tech in Lamki, Kailali.",
   },
   hero: {
     eyebrow: "Our Blog",
@@ -209,7 +209,7 @@ export const contactPage = {
   meta: {
     title: "Contact Us",
     description:
-      "Get a free quote for your website, software, mobile app or SEO project. Contact Prasim Tech in Banepa, Kavre, Nepal by phone, email or the contact form.",
+      "Get a free quote for your website, software, mobile app or SEO project. Contact Prasim Tech in Lamki, Kailali, Nepal by phone, email or the contact form.",
   },
   hero: {
     eyebrow: "Get in Touch",
@@ -251,7 +251,8 @@ export const contactPage = {
   },
   map: {
     heading: "Find Us on Google Maps",
-    query: "Banepa, Kavre, Nepal",
+    // Town level only (no exact pin), by choice.
+    query: "Lamki Chuha, Kailali, Nepal",
   },
   cta: {
     title: "Ready to Start Your Project?",

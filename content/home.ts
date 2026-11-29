@@ -4,9 +4,9 @@ export type HeadingCopy = { text: string; highlight?: string; after?: string };
 
 export const home = {
   meta: {
-    title: "Prasim Tech | Web, Software & Digital Growth in Banepa, Nepal",
+    title: "Prasim Tech | Web, Software & Digital Growth in Kailali, Nepal",
     description:
-      "Prasim Tech builds websites, custom software, mobile apps and SEO for businesses in Nepal. Founded by full-stack developer Prabin Rokaya in Banepa, Kavre.",
+      "Prasim Tech builds websites, custom software, mobile apps and SEO for businesses in Nepal. Founded by full-stack developer Prabin Rokaya in Lamki, Kailali.",
   },
 
   hero: {
@@ -35,7 +35,7 @@ export const home = {
     eyebrow: "About Prasim Tech",
     heading: "Turning Ideas into Powerful Digital Solutions",
     lead: "Prasim Tech",
-    body: "is a tech studio in Banepa, founded by Prabin Rokaya, a full-stack developer. We build websites, custom software, mobile apps and SEO campaigns for businesses and institutions, and you work directly with the developer building your project.",
+    body: "is a tech studio in Lamki, Kailali, founded by Prabin Rokaya, a full-stack developer. We build websites, custom software, mobile apps and SEO campaigns for businesses and institutions, and you work directly with the developer building your project.",
     points: [
       "Work directly with your developer",
       "Clear, upfront quotes",

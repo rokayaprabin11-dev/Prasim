@@ -1,6 +1,6 @@
 # Prasim Tech website
 
-Marketing site for **Prasim Tech** (Banepa, Kavre, Nepal), built with Next.js 16 (App Router),
+Marketing site for **Prasim Tech** (Lamkichuha-06, Kailali, Nepal), built with Next.js 16 (App Router),
 TypeScript and Tailwind CSS v4. Pages are static except for the contact form, which sends email
 through Resend.
 

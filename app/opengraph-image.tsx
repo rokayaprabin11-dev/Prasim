@@ -9,7 +9,7 @@ const GREEN = "#0CAD32"; // --color-brand / primary-500
 const PALE = "#EDFBED"; // primary-50
 const TEXT = "#4E5A6C"; // neutral-700
 
-export const alt = `${site.name}: Web, Software & Digital Growth in Banepa, Nepal`;
+export const alt = `${site.name}: Web, Software & Digital Growth in Kailali, Nepal`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -46,7 +46,7 @@ export default function OpengraphImage() {
         </div>
         <div style={{ display: "flex", width: 140, height: 8, borderRadius: 4, background: GREEN, marginTop: 56 }} />
         <div style={{ fontSize: 40, color: TEXT, marginTop: 32, fontWeight: 600 }}>
-          Web, Software &amp; Digital Growth · Banepa, Nepal
+          Web, Software &amp; Digital Growth · Kailali, Nepal
         </div>
       </div>
     ),

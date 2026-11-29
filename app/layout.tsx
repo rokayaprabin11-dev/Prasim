@@ -15,11 +15,11 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Web, Software & Digital Growth in Banepa, Nepal`,
+    default: `${site.name} | Web, Software & Digital Growth in Kailali, Nepal`,
     template: `%s | ${site.name}`,
   },
   description:
-    "Websites, custom software, mobile apps and SEO for businesses in Nepal, from Banepa, Kavre.",
+    "Websites, custom software, mobile apps and SEO for businesses in Nepal, from Lamki, Kailali.",
   applicationName: site.name,
   authors: [{ name: site.founder }],
   openGraph: { type: "website", siteName: site.name, locale: "en_US" },

@@ -36,8 +36,8 @@ export function OrganizationJsonLd() {
           addressLocality: site.address.locality,
           addressRegion: site.address.region,
           addressCountry: site.address.country,
-          // Kavre district, shown as part of the locality line on the site.
-          streetAddress: `${site.address.locality}, ${site.address.district}`,
+          // Town-level only (no exact coordinates), by choice.
+          streetAddress: `${site.address.ward}, ${site.address.district}`,
         },
         areaServed: { "@type": "Country", name: "Nepal" },
         knowsAbout: services.map((s) => s.title),

@@ -27,16 +27,18 @@ export const site = {
   // TODO(Prabin): confirm the production domain before launch (used for canonical URLs and SEO).
   url: "https://prasimtech.com",
 
-  location: "Banepa, Kavre, Nepal",
+  location: "Lamkichuha-06, Kailali, Nepal",
   address: {
-    locality: "Banepa",
-    district: "Kavre",
-    region: "Bagmati",
+    ward: "Lamkichuha-06",
+    locality: "Lamkichuha",
+    district: "Kailali",
+    region: "Sudurpashchim",
     country: "NP",
   },
 
-  phone: "+977 9768757084", // TODO(Prabin): confirm
-  email: "info@prasimtech.com", // TODO(Prabin): confirm domain + mailbox exist
+  phone: "+977 9768599327",
+  // TODO(Prabin): switch to an address on your own domain (e.g. info@prasimtech.com) once it exists.
+  email: "rokayaprabin24@gmail.com",
   hours: "Sun–Fri, 9:00 AM – 6:00 PM (NST)", // TODO(Prabin): confirm (mockups say Mon–Sat)
 
   promises: {
@@ -56,7 +58,7 @@ export const site = {
   stats: [] as Stat[],
 } as const;
 
-/** "+977 9768757084" -> "tel:+9779768757084" */
+/** "+977 9768599327" -> "tel:+9779768599327" */
 export const phoneHref = `tel:${site.phone.replace(/\s+/g, "")}`;
 export const emailHref = `mailto:${site.email}`;
 
