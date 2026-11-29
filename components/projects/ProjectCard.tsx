@@ -1,18 +1,11 @@
 import Link from "next/link";
-import { BookOpen, ChartNoAxesColumnIncreasing, Globe, Smartphone, SquareArrowOutUpRight } from "lucide-react";
+import { SquareArrowOutUpRight } from "lucide-react";
 import { SmartImage } from "@/components/ui/SmartImage";
-import type { Project, ProjectCategory } from "@/content/projects";
-
-const categoryIcons: Record<ProjectCategory, typeof Globe> = {
-  "Web Development": Globe,
-  "Custom Software": BookOpen,
-  "SEO & Digital Marketing": ChartNoAxesColumnIncreasing,
-  "Mobile Apps": Smartphone,
-};
+import { CategoryIcon } from "@/components/projects/CategoryIcon";
+import type { Project } from "@/content/projects";
 
 // The whole card links to the case study; the live-site icon is a separate link.
 export function ProjectCard({ project, headingLevel = "h3" }: { project: Project; headingLevel?: "h2" | "h3" }) {
-  const Icon = categoryIcons[project.category];
   const Heading = headingLevel;
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-surface shadow-sm transition-shadow hover:shadow-md">
@@ -23,7 +16,7 @@ export function ProjectCard({ project, headingLevel = "h3" }: { project: Project
         sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw"
       />
       <div className="flex flex-1 items-start gap-3 p-5">
-        <Icon aria-hidden="true" className="mt-0.5 size-6 shrink-0 text-secondary-900" strokeWidth={1.75} />
+        <CategoryIcon category={project.category} className="mt-0.5 size-6 shrink-0 text-secondary-900" />
         <div className="min-w-0 flex-1">
           <Heading className="font-bold leading-snug text-secondary-900">
             <Link
