@@ -13,7 +13,7 @@ export const servicesPage = {
     eyebrow: "Our Services",
     heading: { text: "Our ", highlight: "Services" } satisfies HeadingCopy,
     intro: "Comprehensive technology solutions to help your business grow, innovate and succeed.",
-    image: { src: "/images/hero/services-hero.webp", alt: "" },
+    image: { src: "/images/hero/services-hero.webp", alt: "", focus: "100% 50%" },
   },
   /** Button on each service row; links to the contact form with the service preselected. */
   askLabel: "Ask About This Service",
@@ -44,7 +44,7 @@ export const aboutPage = {
     intro:
       "At Prasim Tech, we turn ideas into practical digital solutions. Prasim Tech was founded by Prabin Rokaya, a full-stack developer from Banepa, so you always work directly with the person building your project.",
     action: { label: "Get to Know Us", href: "#our-story" },
-    image: { src: "/images/hero/about-hero.webp", alt: "" },
+    image: { src: "/images/hero/about-hero.webp", alt: "", focus: "75% 50%" },
   },
   story: {
     eyebrow: "Our Story",
@@ -118,7 +118,7 @@ export const projectsPage = {
     heading: { text: "Our ", highlight: "Projects" } satisfies HeadingCopy,
     intro: "Explore some of the projects where we turned ideas into working digital solutions.",
     action: { label: "Start Your Project", href: "/contact" },
-    image: { src: "/images/hero/projects-hero.webp", alt: "" },
+    image: { src: "/images/hero/projects-hero.webp", alt: "", focus: "95% 50%" },
   },
   filterLabel: "Filter projects by category",
   allLabel: "All Projects",
@@ -164,7 +164,7 @@ export const contactPage = {
     eyebrow: "Get in Touch",
     heading: { text: "Contact ", highlight: "Us" } satisfies HeadingCopy,
     intro: "Have a project in mind? We'd love to hear from you. Let's turn your ideas into powerful digital solutions together.",
-    image: { src: "/images/hero/contact-hero.webp", alt: "" },
+    image: { src: "/images/hero/contact-hero.webp", alt: "", focus: "85% 50%" },
   },
   info: {
     eyebrow: "Our Contact Information",
@@ -220,7 +220,7 @@ export const testimonialsPage = {
     intro:
       "We are proud to have helped businesses, schools and organizations reach their goals. Here's what they have to say about working with Prasim Tech.",
     action: { label: "Partner With Us", href: "/contact" },
-    image: { src: "/images/hero/testimonials-hero.webp", alt: "" },
+    image: { src: "/images/hero/testimonials-hero.webp", alt: "", focus: "85% 50%" },
   },
   list: {
     eyebrow: "Client Experiences",

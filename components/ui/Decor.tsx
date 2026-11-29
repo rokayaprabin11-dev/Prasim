@@ -48,7 +48,7 @@ export function HeroSwooshRight({ className = "" }: { className?: string }) {
       focusable="false"
       viewBox="0 0 400 170"
       preserveAspectRatio="none"
-      className={`${base} -bottom-px right-0 h-14 w-36 sm:h-24 sm:w-64 lg:h-36 lg:w-[26rem] ${className}`}
+      className={`${base} -bottom-px right-0 h-14 w-36 sm:h-20 sm:w-60 lg:h-24 lg:w-[24rem] ${className}`}
     >
       <defs>
         <linearGradient id={`${id}-g`} x1="0" y1="1" x2="1" y2="0">

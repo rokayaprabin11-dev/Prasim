@@ -10,7 +10,8 @@ type Props = {
   eyebrow: string;
   heading: HeadingCopy;
   intro: string;
-  image: { src: string; alt: string };
+  /** focus: CSS object-position that keeps the subject in view when the photo is cropped. */
+  image: { src: string; alt: string; focus?: string };
   action?: { label: string; href: string };
   /** Extra content under the intro (e.g. badges on Contact). */
   children?: ReactNode;
@@ -21,14 +22,14 @@ export function PageHero({ eyebrow, heading, intro, image, action, children }: P
   return (
     <section aria-labelledby="page-title" className="relative flex flex-col overflow-hidden bg-page">
       <div className="absolute inset-y-0 right-0 hidden w-[62%] lg:block">
-        <SmartImage src={image.src} alt={image.alt} sizes="62vw" priority className="h-full w-full" />
+        <SmartImage src={image.src} alt={image.alt} focus={image.focus} sizes="62vw" priority className="h-full w-full" />
         {/* Short fade: the page stays white behind the text (left ~40%), the photo stays bright. */}
         <div aria-hidden="true" className="absolute inset-0 bg-linear-to-r from-page via-page/40 via-6% to-transparent to-16%" />
       </div>
 
       {/* Mobile: photo under the text. Before the decorations so the waves sit on top of it. */}
       <div className="relative lg:hidden">
-        <SmartImage src={image.src} alt={image.alt} sizes="100vw" aspect="2 / 1" priority className="w-full" />
+        <SmartImage src={image.src} alt={image.alt} focus={image.focus} sizes="100vw" aspect="2 / 1" priority className="w-full" />
       </div>
       <HeroDecor />
 

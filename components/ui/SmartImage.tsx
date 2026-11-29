@@ -29,6 +29,8 @@ type Props = {
   imageClassName?: string;
   /** "contain" for illustrations that must not be cropped. */
   fit?: "cover" | "contain";
+  /** Focal point for cropping, as CSS object-position (e.g. "85% 50%"). */
+  focus?: string;
 };
 
 export function SmartImage({
@@ -40,6 +42,7 @@ export function SmartImage({
   className = "",
   imageClassName = "",
   fit = "cover",
+  focus,
 }: Props) {
   const resolved = resolveSrc(src);
   const boxStyle = aspect ? { aspectRatio: aspect } : undefined;
@@ -70,6 +73,7 @@ export function SmartImage({
         sizes={sizes}
         priority={priority}
         unoptimized={resolved.endsWith(".svg")}
+        style={focus ? { objectPosition: focus } : undefined}
         className={`${fit === "contain" ? "object-contain" : "object-cover"} ${imageClassName}`}
       />
     </div>
