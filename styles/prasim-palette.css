@@ -1,0 +1,110 @@
+/* Prasim Tech palette — OKLCH-built, Tailwind v4.
+   Logo colors are exact: primary-500 = #0CAD32 (logo green), secondary-900 = #011C54 (logo navy).
+   Dark theme mirrors each scale (50 <-> 950) under .dark. */
+
+@theme {
+  --color-primary-50: #EDFBED;
+  --color-primary-100: #DBF5DB;
+  --color-primary-200: #BAEABA;
+  --color-primary-300: #8AD98D;
+  --color-primary-400: #4CC358;
+  --color-primary-500: #0CAD32;
+  --color-primary-600: #028824;
+  --color-primary-700: #006D1A;
+  --color-primary-800: #005312;
+  --color-primary-900: #00390A;
+  --color-primary-950: #002103;
+
+  --color-secondary-50: #F3F7FE;
+  --color-secondary-100: #E6EDFA;
+  --color-secondary-200: #CEDBF2;
+  --color-secondary-300: #AFC3E6;
+  --color-secondary-400: #8CA7D6;
+  --color-secondary-500: #6B8BC2;
+  --color-secondary-600: #4E6FAB;
+  --color-secondary-700: #355693;
+  --color-secondary-800: #20407B;
+  --color-secondary-900: #011C54;
+  --color-secondary-950: #000F39;
+
+  --color-neutral-50: #F5F7FA;
+  --color-neutral-100: #E9EDF3;
+  --color-neutral-200: #D4DBE6;
+  --color-neutral-300: #B8C3D4;
+  --color-neutral-400: #98A7BE;
+  --color-neutral-500: #7B8CA4;
+  --color-neutral-600: #64748B;
+  --color-neutral-700: #4E5A6C;
+  --color-neutral-800: #3A4453;
+  --color-neutral-900: #262E3A;
+  --color-neutral-950: #141A22;
+
+  /* Job-named tokens. Fixed values: they do NOT mirror. Use these for buttons and green text. */
+  --color-brand: #0CAD32;        /* logo green: icons, check marks, dots, lines. Never for text. */
+  --color-accent-text: #006D1A;     /* small green text: links, eyebrow labels, meaningful icons (6.6:1 white, 6.1:1 pale panels) */
+  --color-accent-heading: #028824;  /* green word in headings 24px+ only (4.6:1 white, 4.3:1 pale panels) */
+  --color-page: #FFFFFF;            /* page background */
+  --color-surface: #FFFFFF;         /* cards */
+  --color-btn: #028824;          /* primary button fill */
+  --color-btn-hover: #006D1A;
+  --color-on-btn: #FFFFFF;       /* button text (4.6:1, hover 6.6:1) */
+  --color-btn-navy: #011C54;        /* secondary (navy) button: "View All Projects", "Learn More" */
+  --color-btn-navy-hover: #20407B;
+  --color-on-btn-navy: #FFFFFF;     /* 16.2:1, hover 10.1:1 */
+  --color-cta-from: #011C54;        /* CTA banner gradient, same in both themes */
+  --color-cta-to: #028824;          /* NOT the logo green: keeps white text >= 4.6:1 across the whole gradient */
+  --color-footer: #011C54;       /* footer stays navy in both themes */
+  --color-on-footer: #B8C3D4;    /* footer text, 9.1:1 */
+}
+
+/* Dark theme: same shades, reversed */
+.dark {
+  --color-primary-50: #002103;
+  --color-primary-100: #00390A;
+  --color-primary-200: #005312;
+  --color-primary-300: #006D1A;
+  --color-primary-400: #028824;
+  --color-primary-500: #0CAD32;
+  --color-primary-600: #4CC358;
+  --color-primary-700: #8AD98D;
+  --color-primary-800: #BAEABA;
+  --color-primary-900: #DBF5DB;
+  --color-primary-950: #EDFBED;
+
+  --color-secondary-50: #000F39;
+  --color-secondary-100: #011C54;
+  --color-secondary-200: #20407B;
+  --color-secondary-300: #355693;
+  --color-secondary-400: #4E6FAB;
+  --color-secondary-500: #6B8BC2;
+  --color-secondary-600: #8CA7D6;
+  --color-secondary-700: #AFC3E6;
+  --color-secondary-800: #CEDBF2;
+  --color-secondary-900: #E6EDFA;
+  --color-secondary-950: #F3F7FE;
+
+  --color-neutral-50: #141A22;
+  --color-neutral-100: #262E3A;
+  --color-neutral-200: #3A4453;
+  --color-neutral-300: #4E5A6C;
+  --color-neutral-400: #64748B;
+  --color-neutral-500: #7B8CA4;
+  --color-neutral-600: #98A7BE;
+  --color-neutral-700: #B8C3D4;
+  --color-neutral-800: #D4DBE6;
+  --color-neutral-900: #E9EDF3;
+  --color-neutral-950: #F5F7FA;
+
+  /* Job-named tokens for dark mode */
+  --color-brand: #0CAD32;
+  --color-accent-text: #4CC358;     /* 7.7:1 on page, 6.9:1 on surface */
+  --color-accent-heading: #4CC358;
+  --color-page: #141A22;
+  --color-btn-navy: #E6EDFA;        /* navy buttons turn light in dark mode so they stay visible */
+  --color-btn-navy-hover: #CEDBF2;
+  --color-on-btn-navy: #011C54;     /* 13.8:1, hover 11.6:1 */
+  --color-surface: #1C2430;
+  --color-btn: #4CC358;
+  --color-btn-hover: #8AD98D;
+  --color-on-btn: #011C54;       /* navy text on light green, 7.1:1 (hover 9.6:1) */
+}
