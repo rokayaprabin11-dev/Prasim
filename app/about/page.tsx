@@ -38,7 +38,7 @@ export default function AboutPage() {
           />
           <div>
             <EyebrowLines className="justify-start">{story.eyebrow}</EyebrowLines>
-            <h2 id="story-title" className="mt-3 text-3xl font-extrabold tracking-tight text-secondary-900 sm:text-4xl">
+            <h2 id="story-title" className="mt-3 text-3xl font-bold tracking-[-0.01em] text-secondary-900 sm:text-4xl">
               {story.heading[0]}
               <br />
               {story.heading[1]}
@@ -78,7 +78,7 @@ export default function AboutPage() {
         <Container className="grid items-center gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-14">
           <div>
             <EyebrowPill>{why.eyebrow}</EyebrowPill>
-            <h2 id="why-title" className="mt-4 text-3xl font-extrabold tracking-tight text-secondary-900 sm:text-4xl">
+            <h2 id="why-title" className="mt-4 text-3xl font-bold tracking-[-0.01em] text-secondary-900 sm:text-4xl">
               {why.heading[0]}
               <br />
               {why.heading[1]}

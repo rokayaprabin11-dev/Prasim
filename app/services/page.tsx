@@ -55,7 +55,7 @@ export default function ServicesPage() {
                   </p>
                   <h2
                     id={`${service.slug}-title`}
-                    className="mt-3 text-2xl font-extrabold tracking-tight text-secondary-900 sm:text-[1.75rem]"
+                    className="mt-3 text-2xl font-bold tracking-[-0.01em] text-secondary-900 sm:text-[1.75rem]"
                   >
                     {service.headline}
                   </h2>
@@ -88,7 +88,7 @@ export default function ServicesPage() {
           <EyebrowLines>{servicesPage.process.eyebrow}</EyebrowLines>
           <h2
             id="process-title"
-            className="mt-2 text-center text-3xl font-extrabold tracking-tight text-secondary-900 sm:text-4xl"
+            className="mt-2 text-center text-3xl font-bold tracking-[-0.01em] text-secondary-900 sm:text-4xl"
           >
             {servicesPage.process.heading}
           </h2>

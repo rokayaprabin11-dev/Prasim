@@ -44,7 +44,7 @@ export function PageHero({ eyebrow, heading, intro, image, action, children }: P
             {heading.highlight && <span className="text-accent-heading">{heading.highlight}</span>}
             {heading.after}
           </h1>
-          <p className="mt-5 text-lg leading-relaxed text-neutral-700">{intro}</p>
+          <p className="mt-5 text-lg leading-relaxed font-medium text-neutral-800">{intro}</p>
           {children}
           {action && (
             <ButtonLink href={action.href} className="mt-7">

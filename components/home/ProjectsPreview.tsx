@@ -14,7 +14,7 @@ export function ProjectsPreview() {
           <div className="hidden lg:block" />
           <div className="text-center">
             <EyebrowLines>{copy.eyebrow}</EyebrowLines>
-            <h2 id="projects-title" className="mt-2 text-3xl font-extrabold tracking-tight text-secondary-900 sm:text-4xl">
+            <h2 id="projects-title" className="mt-2 text-3xl font-bold tracking-[-0.01em] text-secondary-900 sm:text-4xl">
               {copy.heading}
             </h2>
           </div>

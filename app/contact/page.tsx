@@ -70,7 +70,7 @@ export default function ContactPage() {
         <Container className="grid gap-10 lg:grid-cols-[1fr_1.35fr] lg:gap-12">
           <div>
             <EyebrowLines className="justify-start">{info.eyebrow}</EyebrowLines>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-secondary-900">{info.heading}</h2>
+            <h2 className="mt-3 text-3xl font-bold tracking-[-0.01em] text-secondary-900">{info.heading}</h2>
             <p className="mt-2 text-neutral-700">{info.intro}</p>
             <ul className="mt-6 space-y-4">
               <InfoCard icon={Phone} title={info.phoneTitle}>
@@ -106,7 +106,7 @@ export default function ContactPage() {
             className="rounded-3xl border border-neutral-200 bg-surface p-6 shadow-lg sm:p-8"
           >
             <EyebrowLines className="justify-start">{form.eyebrow}</EyebrowLines>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-secondary-900">{form.heading}</h2>
+            <h2 className="mt-3 text-3xl font-bold tracking-[-0.01em] text-secondary-900">{form.heading}</h2>
             <p className="mt-2 mb-6 text-neutral-700">{form.intro}</p>
             <Suspense fallback={<ContactForm {...formProps} />}>
               <ContactFormWithParams {...formProps} />
@@ -119,7 +119,7 @@ export default function ContactPage() {
         <Container className="grid gap-8 lg:grid-cols-2">
           <div className="rounded-3xl border border-neutral-200 bg-surface p-6 shadow-sm sm:p-8">
             <EyebrowPill>{faq.eyebrow}</EyebrowPill>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-secondary-900">{faq.heading}</h2>
+            <h2 className="mt-3 text-3xl font-bold tracking-[-0.01em] text-secondary-900">{faq.heading}</h2>
             <p className="mt-2 text-neutral-700">{faq.intro}</p>
             <div className="mt-6 space-y-3">
               {faqs.map((item) => (

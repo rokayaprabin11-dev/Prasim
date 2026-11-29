@@ -22,25 +22,22 @@ const navIcons: Record<string, LucideIcon> = {
 // Footer stays navy in both themes: bg-footer + text-on-footer (9.1:1).
 export function Footer() {
   const links = mainNav.filter((item) => !item.requiresTestimonials || publishedTestimonials.length > 0);
-  const linkClass = "inline-flex min-h-11 items-center gap-3 transition-colors hover:text-white sm:min-h-9";
+  const linkClass = "inline-flex min-h-11 items-center gap-3 underline-offset-4 transition-colors hover:text-primary-200 hover:underline sm:min-h-9";
 
   return (
     <footer className="focus-light relative overflow-hidden bg-footer text-on-footer">
       <FooterWave />
       <FooterMountains className="bottom-24 sm:bottom-16" />
-      <Container className="relative grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1.2fr_1.3fr] lg:gap-8">
+      <Container className="relative grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1.2fr_1.3fr] lg:gap-8">
         <div>
           <Logo inverse />
-          <p className="mt-5 max-w-xs text-sm">
-            Websites, software, mobile apps and SEO from {site.location}.
-          </p>
         </div>
 
         <nav aria-labelledby="footer-links">
           <h2 id="footer-links" className="text-base font-bold text-white">
             Quick Links
           </h2>
-          <ul className="mt-4 space-y-1 text-[0.95rem]">
+          <ul className="mt-3 space-y-0.5 text-[0.95rem] font-medium text-white">
             {links.map((item) => {
               const Icon = navIcons[item.href] ?? House;
               return (
@@ -59,7 +56,7 @@ export function Footer() {
           <h2 id="footer-services" className="text-base font-bold text-white">
             Our Services
           </h2>
-          <ul className="mt-4 space-y-1 text-[0.95rem]">
+          <ul className="mt-3 space-y-0.5 text-[0.95rem] font-medium text-white">
             {services.map((s) => (
               <li key={s.slug}>
                 <Link href={`/services#${s.slug}`} className={linkClass}>
@@ -73,7 +70,7 @@ export function Footer() {
 
         <div>
           <h2 className="text-base font-bold text-white">Get in Touch</h2>
-          <address className="mt-4 space-y-1 text-[0.95rem] not-italic">
+          <address className="mt-3 space-y-0.5 text-[0.95rem] font-medium text-white not-italic">
             <p className="flex min-h-9 items-center gap-3">
               <MapPin aria-hidden="true" className="size-4 shrink-0 text-white" />
               {site.location}
@@ -99,7 +96,7 @@ export function Footer() {
       </Container>
 
       <div className="relative border-t border-white/15">
-        <Container className="flex flex-col items-center justify-between gap-2 py-5 text-sm sm:flex-row">
+        <Container className="flex flex-col items-center justify-between gap-2 py-4 text-sm font-medium text-white sm:flex-row">
           <p>
             © <CurrentYear /> {site.name}. All rights reserved.
           </p>

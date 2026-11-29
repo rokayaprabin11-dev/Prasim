@@ -81,7 +81,7 @@ export function Hero() {
             {hero.heading.text}
             <span className="text-accent-heading">{hero.heading.highlight}</span>
           </h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-neutral-700">{hero.intro}</p>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed font-medium text-neutral-800">{hero.intro}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <ButtonLink href={hero.primary.href} size="lg" icon={<Rocket aria-hidden="true" className="size-5" />}>
               {hero.primary.label}

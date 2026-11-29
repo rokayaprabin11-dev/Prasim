@@ -40,7 +40,7 @@ export default function TestimonialsPage() {
           <EyebrowLines>{list.eyebrow}</EyebrowLines>
           <h2
             id="feedback-title"
-            className="mt-2 text-center text-3xl font-extrabold tracking-tight text-secondary-900 sm:text-4xl"
+            className="mt-2 text-center text-3xl font-bold tracking-[-0.01em] text-secondary-900 sm:text-4xl"
           >
             {list.heading}
           </h2>

@@ -15,17 +15,17 @@ export function AboutPreview() {
         <SmartImage
           src={copy.image.src}
           alt={copy.image.alt}
-          aspect="4 / 3"
+          aspect="16 / 10"
           sizes="(min-width: 1024px) 600px, 100vw"
           className="rounded-3xl shadow-lg"
         />
 
         <div>
           <EyebrowPill>{copy.eyebrow}</EyebrowPill>
-          <h2 id="about-title" className="mt-4 text-3xl font-extrabold tracking-tight text-secondary-900 sm:text-4xl">
+          <h2 id="about-title" className="mt-4 text-3xl font-bold tracking-[-0.01em] text-secondary-900 sm:text-4xl">
             {copy.heading}
           </h2>
-          <p className="mt-5 text-lg leading-relaxed text-neutral-700">
+          <p className="mt-4 text-lg leading-relaxed font-medium text-neutral-800">
             <strong className="font-bold text-secondary-900">{copy.lead}</strong> {copy.body}
           </p>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2">

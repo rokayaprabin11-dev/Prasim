@@ -58,7 +58,7 @@ export default function ProjectsPage() {
                 <Star aria-hidden="true" className="size-4 fill-brand text-brand" />
                 {projectsPage.featured.eyebrow}
               </p>
-              <h2 id="featured-title" className="mt-4 text-3xl font-extrabold tracking-tight text-secondary-900 sm:text-4xl">
+              <h2 id="featured-title" className="mt-4 text-3xl font-bold tracking-[-0.01em] text-secondary-900 sm:text-4xl">
                 {featured.title}
               </h2>
               <p className="mt-1 font-semibold text-neutral-700">{featured.category}</p>

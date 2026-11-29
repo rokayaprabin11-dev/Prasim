@@ -22,7 +22,7 @@ export function ServicesOverview() {
         <EyebrowLines>{copy.eyebrow}</EyebrowLines>
         <h2
           id="services-title"
-          className="mt-2 text-center text-3xl font-extrabold tracking-tight text-secondary-900 sm:text-4xl"
+          className="mt-2 text-center text-3xl font-bold tracking-[-0.01em] text-secondary-900 sm:text-4xl"
         >
           {copy.heading}
         </h2>
@@ -31,16 +31,16 @@ export function ServicesOverview() {
           {services.map((s, i) => (
             <li
               key={s.slug}
-              className="flex flex-col rounded-2xl border border-neutral-200 bg-surface p-6 shadow-sm transition-shadow hover:shadow-md"
+              className="flex flex-col rounded-2xl border border-neutral-200 bg-surface p-5 shadow-sm transition-shadow hover:shadow-md"
             >
-              <span className={`flex size-16 items-center justify-center rounded-2xl shadow-sm ${tiles[i % 2]}`}>
-                <ServiceIcon name={s.icon} className="size-8" strokeWidth={2} />
+              <span className={`flex size-[4.25rem] items-center justify-center rounded-2xl shadow-sm ${tiles[i % 2]}`}>
+                <ServiceIcon name={s.icon} className="size-9" strokeWidth={2.25} />
               </span>
-              <h3 className="mt-5 text-lg font-bold text-secondary-900">{s.title}</h3>
-              <p className="mt-2 flex-1 text-[0.95rem] leading-relaxed text-neutral-700">{s.summary}</p>
+              <h3 className="mt-4 text-lg font-bold text-secondary-900">{s.title}</h3>
+              <p className="mt-1.5 flex-1 text-[0.95rem] leading-snug font-medium text-neutral-800">{s.summary}</p>
               <Link
                 href={`/services#${s.slug}`}
-                className="mt-5 inline-flex min-h-11 items-center gap-1.5 self-start text-sm font-semibold text-accent-text underline underline-offset-4 hover:no-underline"
+                className="mt-3 inline-flex min-h-11 items-center gap-1.5 self-start text-sm font-semibold text-accent-text underline underline-offset-4 hover:no-underline"
               >
                 {copy.linkLabel}
                 <span className="sr-only"> about {s.title}</span>
