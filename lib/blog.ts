@@ -15,6 +15,8 @@ import { site } from "@/content/site";
 export type PostMeta = {
   slug: string;
   title: string;
+  /** Shorter title for <title> and og:title (front matter `seoTitle`); the H1 keeps `title`. */
+  seoTitle?: string;
   description: string;
   /** YYYY-MM-DD */
   date: string;
@@ -79,6 +81,7 @@ function readPost(file: string): Post {
   return {
     slug,
     title: data.title,
+    seoTitle: typeof data.seoTitle === "string" && data.seoTitle.trim() ? data.seoTitle.trim() : undefined,
     description: data.description,
     date,
     updated,

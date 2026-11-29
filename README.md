@@ -75,6 +75,7 @@ title: "Post title"
 description: "One or two sentences. Used in Google results and on the card."
 date: 2026-12-01          # YYYY-MM-DD
 updated: 2026-12-10       # optional
+seoTitle: "Short title"   # optional: <title> in Google (max 60 chars); the H1 keeps title
 category: "SEO"           # used for the filter chips
 tags: ["SEO", "Local business"]                 # optional, shown under the article
 keywords: ["local SEO Kailali", "Google Maps Dhangadhi"]  # optional, SEO only (not shown)

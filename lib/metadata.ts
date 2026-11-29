@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
 
+export const TITLE_MAX = 60;
+
 // One place for per-page title, description, canonical URL, Open Graph and
 // Twitter tags. Next doesn't derive og:title from title, and a page's
 // openGraph object replaces the layout's, so every page builds the full set.
@@ -17,9 +19,13 @@ export function pageMetadata({
   /** Use the title as-is instead of "Title | Prasim Tech". */
   absoluteTitle?: boolean;
 }): Metadata {
-  const fullTitle = absoluteTitle ? title : `${title} | ${site.name}`;
+  // Keep <title> within 60 characters: the " | Prasim Tech" suffix is only
+  // added when it fits (absoluteTitle = use the title exactly as given).
+  const suffixed = `${title} | ${site.name}`;
+  const useAbsolute = absoluteTitle || suffixed.length > TITLE_MAX;
+  const fullTitle = useAbsolute ? title : suffixed;
   return {
-    title: absoluteTitle ? { absolute: title } : title,
+    title: useAbsolute ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
     openGraph: {

@@ -16,6 +16,7 @@ export const metadata: Metadata = pageMetadata({
   title: servicesPage.meta.title,
   description: servicesPage.meta.description,
   path: "/services",
+  absoluteTitle: true,
 });
 
 const stepIcons = [MessageSquareText, Lightbulb, CodeXml, Rocket];

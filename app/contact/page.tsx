@@ -19,6 +19,7 @@ export const metadata: Metadata = pageMetadata({
   title: contactPage.meta.title,
   description: contactPage.meta.description,
   path: "/contact",
+  absoluteTitle: true,
 });
 
 function InfoCard({ icon: Icon, title, children }: { icon: LucideIcon; title: string; children: ReactNode }) {

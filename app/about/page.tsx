@@ -16,6 +16,7 @@ export const metadata: Metadata = pageMetadata({
   title: aboutPage.meta.title,
   description: aboutPage.meta.description,
   path: "/about",
+  absoluteTitle: true,
 });
 
 const pillarIcons = { rocket: Rocket, eye: Eye, gem: Gem } as const;

@@ -26,7 +26,11 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) return {};
-  const base = pageMetadata({ title: post.title, description: post.description, path: `/blog/${post.slug}` });
+  const base = pageMetadata({
+    title: post.seoTitle ?? post.title,
+    description: post.description,
+    path: `/blog/${post.slug}`,
+  });
   return {
     ...base,
     authors: [{ name: post.author }],

@@ -4,7 +4,7 @@ export type HeadingCopy = { text: string; highlight?: string; after?: string };
 
 export const home = {
   meta: {
-    title: "Prasim Tech | Web, Software & Digital Growth in Kailali, Nepal",
+    title: "Prasim Tech | Web, Software & SEO in Kailali, Nepal",
     description:
       "Prasim Tech builds websites, custom software, mobile apps and SEO for businesses in Nepal. Founded by full-stack developer Prabin Rokaya in Lamki, Kailali.",
   },

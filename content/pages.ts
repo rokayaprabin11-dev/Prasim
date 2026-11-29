@@ -5,7 +5,7 @@ import type { HeadingCopy } from "./home";
 
 export const servicesPage = {
   meta: {
-    title: "Services: Web Development, SEO, Custom Software & Mobile Apps",
+    title: "Web, SEO, Software & App Services in Nepal | Prasim Tech",
     description:
       "Websites and web apps, SEO and digital marketing, custom software and Flutter mobile apps for businesses in Nepal, from Prasim Tech in Lamki, Kailali.",
   },
@@ -31,7 +31,7 @@ export const servicesPage = {
 
 export const aboutPage = {
   meta: {
-    title: "About Us",
+    title: "About Prasim Tech | Web & Software Developer in Kailali",
     description:
       "Prasim Tech is a tech studio in Lamki, Kailali, founded by full-stack developer Prabin Rokaya. You work directly with the developer building your project.",
   },
@@ -110,7 +110,7 @@ export const aboutPage = {
 
 export const projectsPage = {
   meta: {
-    title: "Projects",
+    title: "Projects: Websites, Software & Apps | Prasim Tech",
     description:
       "Real work by Prasim Tech: business websites, SEO campaigns, school management software and a bilingual heritage app for Nepal.",
   },
@@ -207,7 +207,7 @@ export const blogPage = {
 
 export const contactPage = {
   meta: {
-    title: "Contact Us",
+    title: "Contact Prasim Tech | Lamki, Kailali, Nepal",
     description:
       "Get a free quote for your website, software, mobile app or SEO project. Contact Prasim Tech in Lamki, Kailali, Nepal by phone, email or the contact form.",
   },
@@ -264,7 +264,8 @@ export const contactPage = {
 export const testimonialsPage = {
   meta: {
     title: "Client Testimonials",
-    description: "What clients say about working with Prasim Tech.",
+    description:
+      "Read what clients say about working with Prasim Tech on websites, SEO, custom software and mobile apps, from Lamki, Kailali and across Nepal.",
   },
   hero: {
     eyebrow: "Client Testimonials",

@@ -19,6 +19,7 @@ export const metadata: Metadata = pageMetadata({
   title: projectsPage.meta.title,
   description: projectsPage.meta.description,
   path: "/projects",
+  absoluteTitle: true,
 });
 
 export default function ProjectsPage() {

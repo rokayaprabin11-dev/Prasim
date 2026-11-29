@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
   if (!project) return {};
   return pageMetadata({
     title: `${project.title}: ${project.category} Case Study`,
-    description: project.description,
+    description: project.seoDescription,
     path: `/projects/${project.slug}`,
   });
 }

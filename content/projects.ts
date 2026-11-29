@@ -17,6 +17,8 @@ export type Project = {
   problem: string | null;
   /** What it is / what was built, for the case-study page. */
   description: string;
+  /** Search/share description for the case-study page (120–155 characters). */
+  seoDescription: string;
   liveUrl?: string;
   /** null = not written yet (shown as a TODO, never guessed). */
   stack: string[] | null;
@@ -38,6 +40,8 @@ export const projects: Project[] = [
     problem: null, // TODO(Prabin): what problem did the client have?
     description:
       "Business website for a construction and engineering company in Lalitpur.",
+    seoDescription:
+      "Case study: the business website Prasim Tech built for LK Engineering, a construction and engineering company in Lalitpur, Nepal. See what we built.",
     liveUrl: "https://lk-engineering.vercel.app",
     stack: null, // TODO(Prabin): add the stack
     result: null, // TODO(Prabin): write the result
@@ -55,6 +59,8 @@ export const projects: Project[] = [
     problem: null, // TODO(Prabin): what problem did the client have?
     description:
       "SEO and link building for yetihomeconstruction.com: on-page fixes, a keyword-targeted landing page and guest-post outreach.",
+    seoDescription:
+      "Case study: SEO and link building for Yeti Home Construction, with on-page fixes, a keyword-targeted landing page and guest-post outreach.",
     liveUrl: "https://yetihomeconstruction.com",
     stack: ["SEO"],
     result: null, // TODO(Prabin): write the result
@@ -71,6 +77,8 @@ export const projects: Project[] = [
     problem: null, // TODO(Prabin): what problem did the client have?
     description:
       "Windows desktop system for school fees, accounting and biometric attendance, with Hikvision device integration.",
+    seoDescription:
+      "Case study: a Windows desktop system for school fees, accounting and biometric attendance with Hikvision integration, for Mikey English Medium School.",
     stack: null, // TODO(Prabin): add the stack (don't guess)
     result: null, // TODO(Prabin): write the result
     image: {
@@ -86,6 +94,8 @@ export const projects: Project[] = [
     problem: null, // TODO(Prabin): what problem did the client have?
     description:
       "Bilingual (English/Nepali) platform for discovering Nepal's heritage sites.",
+    seoDescription:
+      "Case study: Sampada, a bilingual English and Nepali app for discovering Nepal's heritage sites, built with Flutter, Django REST Framework and PostGIS.",
     stack: ["Flutter", "Django REST Framework", "PostgreSQL/PostGIS"],
     result: null, // TODO(Prabin): write the result
     image: {
