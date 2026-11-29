@@ -30,7 +30,7 @@ export const servicesPage = {
 
 export const aboutPage = {
   meta: {
-    title: "About Prasim Tech",
+    title: "About Us",
     description:
       "Prasim Tech is a tech studio in Banepa, Kavre, founded by full-stack developer Prabin Rokaya. You work directly with the developer building your project.",
   },

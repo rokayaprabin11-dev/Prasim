@@ -31,11 +31,11 @@ export function PageHero({ eyebrow, heading, intro, image, action, children }: P
       <WaveRight className="right-0 bottom-0 h-20 w-72" />
 
       <Container className="relative flex items-center py-12 sm:py-14 lg:min-h-[420px] lg:py-16">
-        <div className="max-w-xl lg:max-w-[44%]">
+        <div className="max-w-xl lg:max-w-[48%]">
           <EyebrowPill>{eyebrow}</EyebrowPill>
           <h1
             id="page-title"
-            className="mt-4 text-4xl leading-[1.1] font-extrabold tracking-tight text-secondary-900 sm:text-5xl lg:text-[3.25rem]"
+            className="mt-4 text-4xl leading-[1.1] font-extrabold tracking-tight text-secondary-900 sm:text-5xl lg:text-[2.9rem] xl:text-[3.25rem]"
           >
             {heading.text}
             {heading.highlight && <span className="text-accent-heading">{heading.highlight}</span>}
