@@ -8,6 +8,7 @@ import { emailHref, mainNav, phoneHref, site } from "@/content/site";
 import { services } from "@/content/services";
 import { publishedTestimonials } from "@/content/testimonials";
 import { CurrentYear } from "./CurrentYear";
+import { FooterMountains } from "@/components/ui/Decor";
 
 const navIcons: Record<string, LucideIcon> = {
   "/": House,
@@ -26,6 +27,7 @@ export function Footer() {
   return (
     <footer className="focus-light relative overflow-hidden bg-footer text-on-footer">
       <FooterWave />
+      <FooterMountains className="bottom-24 sm:bottom-16" />
       <Container className="relative grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1.2fr_1.3fr] lg:gap-8">
         <div>
           <Logo inverse />

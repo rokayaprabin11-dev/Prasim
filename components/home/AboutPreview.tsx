@@ -3,14 +3,14 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import { EyebrowPill } from "@/components/ui/Eyebrow";
 import { SmartImage } from "@/components/ui/SmartImage";
-import { WaveLeft } from "@/components/ui/Decor";
+import { SectionSwoosh } from "@/components/ui/Decor";
 import { home } from "@/content/home";
 
 export function AboutPreview() {
   const copy = home.about;
   return (
     <section aria-labelledby="about-title" className="relative overflow-hidden py-6 lg:py-8" data-reveal>
-      <WaveLeft className="-left-10 top-10 h-[80%] w-32" />
+      <SectionSwoosh side="left" className="bottom-0" />
       <Container className="relative grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
         <SmartImage
           src={copy.image.src}

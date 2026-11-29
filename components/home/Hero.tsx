@@ -4,7 +4,7 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import { EyebrowPill } from "@/components/ui/Eyebrow";
 import { SmartImage } from "@/components/ui/SmartImage";
-import { WaveLeft, WaveRight } from "@/components/ui/Decor";
+import { HeroDecor } from "@/components/ui/Decor";
 import { ServiceIcon } from "@/components/services/ServiceIcon";
 import { home } from "@/content/home";
 import { services } from "@/content/services";
@@ -21,7 +21,7 @@ const cardPositions = [
 export function Hero() {
   const { hero } = home;
   return (
-    <section aria-labelledby="hero-title" className="relative overflow-hidden bg-page">
+    <section aria-labelledby="hero-title" className="relative flex flex-col overflow-hidden bg-page">
       {/* Desktop: the photo sits on the right (as in the mockup) and fades into the page on its left edge. */}
       <div className="absolute inset-y-0 right-0 hidden w-[58%] lg:block">
         <SmartImage
@@ -32,12 +32,25 @@ export function Hero() {
           className="h-full w-full"
           imageClassName="object-[85%_75%]"
         />
-        <div aria-hidden="true" className="absolute inset-0 bg-linear-to-r from-page via-page/60 via-15% to-transparent to-40%" />
+        {/* Short fade: white only behind the text (left ~40%), the photo stays bright. */}
+        <div aria-hidden="true" className="absolute inset-0 bg-linear-to-r from-page via-page/40 via-6% to-transparent to-18%" />
       </div>
-      <WaveLeft className="-left-6 top-0 h-full w-48" />
-      <WaveRight className="right-0 bottom-0 h-24 w-80" />
 
-      <Container className="relative grid items-center gap-10 py-14 lg:min-h-[500px] lg:grid-cols-[1.15fr_1fr] lg:py-14">
+      {/* Mobile and tablet: the photo sits under the text (order-first on the text). Before the decorations so the waves sit on top of it. */}
+      <div className="relative lg:hidden">
+        <SmartImage
+          src={hero.image.src}
+          alt={hero.image.alt}
+          sizes="100vw"
+          aspect="2 / 1"
+          priority
+          className="w-full"
+          imageClassName="object-[72%_center]"
+        />
+      </div>
+      <HeroDecor />
+
+      <Container className="relative z-10 order-first grid items-center gap-10 py-14 lg:min-h-[520px] lg:grid-cols-[1.15fr_1fr] lg:pt-14 lg:pb-24">
         <div className="max-w-2xl">
           <EyebrowPill>{hero.eyebrow}</EyebrowPill>
           <h1
@@ -89,18 +102,6 @@ export function Hero() {
         </div>
       </Container>
 
-      {/* Mobile and tablet: the photo sits under the text. */}
-      <div className="relative lg:hidden">
-        <SmartImage
-          src={hero.image.src}
-          alt={hero.image.alt}
-          sizes="100vw"
-          aspect="2 / 1"
-          priority
-          className="w-full"
-          imageClassName="object-[72%_center]"
-        />
-      </div>
     </section>
   );
 }

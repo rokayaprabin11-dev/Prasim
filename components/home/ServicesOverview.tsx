@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { EyebrowLines } from "@/components/ui/Eyebrow";
 import { ServiceIcon } from "@/components/services/ServiceIcon";
+import { SectionSwoosh } from "@/components/ui/Decor";
 import { home } from "@/content/home";
 import { services } from "@/content/services";
 
@@ -15,8 +16,9 @@ const tiles = [
 export function ServicesOverview() {
   const copy = home.services;
   return (
-    <section aria-labelledby="services-title" className="relative py-8 lg:py-10" data-reveal>
-      <Container>
+    <section aria-labelledby="services-title" className="relative overflow-hidden py-8 lg:py-10" data-reveal>
+      <SectionSwoosh side="right" className="bottom-0" />
+      <Container className="relative">
         <EyebrowLines>{copy.eyebrow}</EyebrowLines>
         <h2
           id="services-title"
