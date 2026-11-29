@@ -11,12 +11,12 @@ export function ProjectCardDetailed({ project, detailsLabel }: { project: Projec
       <SmartImage
         src={project.image.src}
         alt={project.image.alt}
-        aspect="16 / 9"
+        aspect="16 / 8"
         sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
       />
-      <div className="flex flex-1 flex-col p-6">
+      <div className="flex flex-1 flex-col p-5">
         <div className="flex items-start gap-3">
-          <CategoryIcon category={project.category} className="mt-0.5 size-6 shrink-0 text-secondary-900" />
+          <CategoryIcon category={project.category} className="mt-0.5 size-6 shrink-0 text-secondary-900" strokeWidth={2.25} />
           <div className="min-w-0 flex-1">
             <h3 className="text-lg font-bold leading-snug text-secondary-900">{project.title}</h3>
             <p className="text-sm text-neutral-600">{project.category}</p>
@@ -33,9 +33,9 @@ export function ProjectCardDetailed({ project, detailsLabel }: { project: Projec
             </a>
           )}
         </div>
-        <p className="mt-3 flex-1 text-neutral-700">{project.summary}</p>
+        <p className="mt-2.5 leading-snug font-medium text-neutral-800">{project.summary}</p>
         {project.stack && (
-          <ul aria-label="Technology" className="mt-4 flex flex-wrap gap-2">
+          <ul aria-label="Technology" className="mt-3 flex flex-wrap gap-2">
             {project.stack.map((tech) => (
               <li key={tech} className="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-800">
                 {tech}
@@ -45,7 +45,7 @@ export function ProjectCardDetailed({ project, detailsLabel }: { project: Projec
         )}
         <Link
           href={`/projects/${project.slug}`}
-          className="mt-5 inline-flex min-h-11 items-center gap-1.5 self-start text-sm font-semibold text-accent-text underline underline-offset-4 hover:no-underline"
+          className="mt-auto inline-flex min-h-11 items-center gap-1.5 self-start pt-2 text-sm font-semibold text-accent-text underline underline-offset-4 hover:no-underline"
         >
           {detailsLabel}
           <span className="sr-only">: {project.title}</span>

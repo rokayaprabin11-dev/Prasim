@@ -52,22 +52,22 @@ export default function ProjectsPage() {
 
       <section aria-labelledby="featured-title" className="py-6 lg:py-8" data-reveal>
         <Container>
-          <div className="grid items-center gap-10 rounded-3xl bg-primary-50 p-8 sm:p-10 lg:grid-cols-2 lg:gap-14 lg:p-12">
+          <div className="grid items-center gap-8 rounded-3xl bg-linear-to-r from-primary-50 to-primary-100 p-6 sm:p-8 lg:grid-cols-[1.1fr_1fr] lg:gap-10 lg:px-10 lg:py-7">
             <div>
               <p className="inline-flex items-center gap-2 rounded-full bg-primary-100 px-3 py-1 text-sm font-semibold text-secondary-900">
                 <Star aria-hidden="true" className="size-4 fill-brand text-brand" />
                 {projectsPage.featured.eyebrow}
               </p>
-              <h2 id="featured-title" className="mt-4 text-3xl font-bold tracking-[-0.01em] text-secondary-900 sm:text-4xl">
+              <h2 id="featured-title" className="mt-3 text-3xl font-bold tracking-[-0.01em] text-secondary-900 sm:text-4xl lg:text-[2.75rem]">
                 {featured.title}
               </h2>
               <p className="mt-1 font-semibold text-neutral-700">{featured.category}</p>
-              <p className="mt-4 text-lg leading-relaxed text-neutral-700">{featured.description}</p>
+              <p className="mt-3 text-lg leading-snug font-medium text-neutral-800">{featured.description}</p>
               <ButtonLink href={`/projects/${featured.slug}`} variant="navy" className="mt-7">
                 {projectsPage.featured.button}
               </ButtonLink>
             </div>
-            <DeviceFrame src={featured.image.src} alt={featured.image.alt} withPhone />
+            <DeviceFrame src={featured.image.src} alt={featured.image.alt} withPhone className="mx-auto w-full max-w-lg" />
           </div>
         </Container>
       </section>

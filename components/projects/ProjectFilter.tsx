@@ -28,7 +28,7 @@ export function ProjectFilter({
         type="button"
         aria-pressed={pressed}
         onClick={() => setActive(value)}
-        className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-5 text-sm font-semibold transition-colors ${
+        className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-semibold shadow-sm transition-colors sm:min-h-12 sm:px-6 sm:text-base ${
           pressed
             ? "border-btn-navy bg-btn-navy text-on-btn-navy"
             : "border-neutral-200 bg-surface text-secondary-900 hover:border-secondary-900"
@@ -42,14 +42,14 @@ export function ProjectFilter({
 
   return (
     <>
-      <div role="group" aria-label={groupLabel} className="flex flex-wrap justify-center gap-3">
+      <div role="group" aria-label={groupLabel} className="flex flex-wrap justify-center gap-2 sm:gap-3">
         {chip(null, allLabel)}
         {categories.map((c) => chip(c.value, c.label, c.icon))}
       </div>
       <p role="status" className="sr-only">
         Showing {visible.length} {visible.length === 1 ? "project" : "projects"}
       </p>
-      <ul className="mt-8 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+      <ul className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
         {visible.map((item) => (
           <li key={item.key}>{item.card}</li>
         ))}

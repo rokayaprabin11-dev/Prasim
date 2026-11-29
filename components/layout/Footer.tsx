@@ -43,7 +43,7 @@ export function Footer() {
               return (
                 <li key={item.href}>
                   <Link href={item.href} className={linkClass}>
-                    <Icon aria-hidden="true" className="size-4 text-white" />
+                    <Icon aria-hidden="true" className="size-[18px] fill-white text-footer" strokeWidth={1.75} />
                     {item.label}
                   </Link>
                 </li>
@@ -60,7 +60,7 @@ export function Footer() {
             {services.map((s) => (
               <li key={s.slug}>
                 <Link href={`/services#${s.slug}`} className={linkClass}>
-                  <Check aria-hidden="true" className="size-4 shrink-0 text-brand" strokeWidth={3} />
+                  <Check aria-hidden="true" className="size-[18px] shrink-0 text-brand" strokeWidth={3.5} />
                   {s.title}
                 </Link>
               </li>
@@ -72,25 +72,25 @@ export function Footer() {
           <h2 className="text-base font-bold text-white">Get in Touch</h2>
           <address className="mt-3 space-y-0.5 text-[0.95rem] font-medium text-white not-italic">
             <p className="flex min-h-9 items-center gap-3">
-              <MapPin aria-hidden="true" className="size-4 shrink-0 text-white" />
+              <MapPin aria-hidden="true" className="size-[18px] shrink-0 fill-white text-footer" strokeWidth={1.75} />
               {site.location}
             </p>
             <p>
               <a href={emailHref} className={linkClass}>
-                <Mail aria-hidden="true" className="size-4 shrink-0 text-white" />
+                <Mail aria-hidden="true" className="size-[18px] shrink-0 fill-white text-footer" strokeWidth={1.75} />
                 {site.email}
               </a>
             </p>
             <p>
               <a href={phoneHref} className={linkClass}>
-                <Phone aria-hidden="true" className="size-4 shrink-0 text-white" />
+                <Phone aria-hidden="true" className="size-[18px] shrink-0 fill-white text-white" />
                 {site.phone}
               </a>
             </p>
           </address>
           <SocialIcons
-            className="mt-4 -ml-2"
-            linkClassName="text-white hover:bg-white/10"
+            className="mt-4 gap-3"
+            linkClassName="bg-white text-footer hover:bg-primary-100 [&>svg]:size-[18px]"
           />
         </div>
       </Container>
