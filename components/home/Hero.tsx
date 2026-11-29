@@ -10,30 +10,51 @@ import { home } from "@/content/home";
 import { services } from "@/content/services";
 
 // Floating service cards around the laptop (HTML, not part of the image).
-// Positions are % of the right half of the hero, matched to home-hero.
+// The desktop photo sits in a box with the photo's own 2:1 ratio, so these
+// positions are in photo coordinates and always line up with the laptop.
+// In home-hero.webp the screen spans x 57–91%, y 15–82%; the logo x 66–79%.
+// Cards stay off the screen (left ones over the window/fern, right ones on
+// the bezel and plant). The two left cards only show from xl up: on smaller
+// desktops the photo box is wider than the viewport and they would cover the text.
 const cardPositions = [
-  "-left-[2%] top-[12%]", // Web Development
-  "-left-[9%] top-[52%]", // SEO & Digital Marketing
-  "right-[2%] top-[10%]", // Custom Software
-  "right-[1%] top-[46%]", // Mobile Apps
+  "left-[44%] top-[11%]", // Web Development
+  "left-[45%] top-[50%]", // SEO & Digital Marketing
+  "left-[87%] top-[4%]", // Custom Software
+  "left-[87%] top-[40%]", // Mobile Apps
 ];
 
 export function Hero() {
   const { hero } = home;
   return (
     <section aria-labelledby="hero-title" className="relative flex flex-col overflow-hidden bg-page">
-      {/* Desktop: the photo sits on the right (as in the mockup) and fades into the page on its left edge. */}
-      <div className="absolute inset-y-0 right-0 hidden w-[58%] lg:block">
-        <SmartImage
-          src={hero.image.src}
-          alt={hero.image.alt}
-          sizes="58vw"
-          priority
-          className="h-full w-full"
-          imageClassName="object-[85%_75%]"
-        />
-        {/* Short fade: white only behind the text (left ~40%), the photo stays bright. */}
-        <div aria-hidden="true" className="absolute inset-0 bg-linear-to-r from-page via-page/40 via-6% to-transparent to-18%" />
+      {/* Desktop photo: a box with the photo's own 2:1 ratio, full hero height, anchored right.
+          The photo is never cropped, so the cards below (same box) always match it. */}
+      <div className="absolute inset-y-0 right-0 hidden aspect-[2/1] h-full lg:block">
+        <SmartImage src={hero.image.src} alt={hero.image.alt} sizes="(min-width: 1024px) 70vw, 100vw" priority className="h-full w-full" />
+      </div>
+      {/* White only behind the text (left ~40%), the photo stays bright on the right. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 hidden bg-linear-to-r from-page from-45% via-page/70 via-54% to-transparent to-62% lg:block xl:from-35% xl:via-43% xl:to-52%"
+      />
+      {/* Service cards + ring, in the same 2:1 box as the photo (above the fade). */}
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-20 hidden aspect-[2/1] h-full lg:block">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 200 100" className="pointer-events-none absolute inset-0 hidden h-full w-full text-brand xl:block">
+          <ellipse cx="143" cy="50" rx="60" ry="27" fill="none" stroke="currentColor" strokeWidth="0.6" opacity="0.6" transform="rotate(-10 143 50)" />
+        </svg>
+        <ul aria-label="Our services">
+          {services.map((s, i) => (
+            <li key={s.slug} className={`absolute ${cardPositions[i]} ${i < 2 ? "hidden xl:block" : ""}`}>
+              <Link
+                href={`/services#${s.slug}`}
+                className="pointer-events-auto flex w-32 flex-col items-center gap-2 rounded-2xl border border-neutral-200 bg-surface/95 px-3 py-4 text-center text-[0.8rem] leading-tight font-bold text-secondary-900 shadow-lg transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
+              >
+                <ServiceIcon name={s.icon} set="menu" className="size-8" strokeWidth={1.75} />
+                {s.shortTitle}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
 
       {/* Mobile and tablet: the photo sits under the text (order-first on the text). Before the decorations so the waves sit on top of it. */}
@@ -71,35 +92,6 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Desktop: service cards float over the photo. */}
-        <div className="relative hidden h-full min-h-[420px] lg:block">
-          <svg aria-hidden="true" focusable="false" viewBox="0 0 600 420" className="absolute inset-0 h-full w-full text-brand">
-            <ellipse
-              cx="300"
-              cy="215"
-              rx="290"
-              ry="120"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="3"
-              opacity="0.55"
-              transform="rotate(-12 300 215)"
-            />
-          </svg>
-          <ul aria-label="Our services">
-            {services.map((s, i) => (
-              <li key={s.slug} className={`absolute ${cardPositions[i]}`}>
-                <Link
-                  href={`/services#${s.slug}`}
-                  className="flex w-32 flex-col items-center gap-2 rounded-2xl border border-neutral-200 bg-surface/95 px-3 py-4 text-center text-[0.8rem] leading-tight font-bold text-secondary-900 shadow-lg transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
-                >
-                  <ServiceIcon name={s.icon} set="menu" className="size-8" strokeWidth={1.75} />
-                  {s.shortTitle}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
       </Container>
 
     </section>
