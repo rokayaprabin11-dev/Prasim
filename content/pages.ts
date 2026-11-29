@@ -174,6 +174,7 @@ export const contactPage = {
     // TODO(Prabin): confirm. Change to "Visit us during business hours" if there is a walk-in office.
     officeNote: "Meetings by appointment",
     followTitle: "Follow Us",
+    responseTitle: "Quick Response",
   },
   form: {
     eyebrow: "Send Us a Message",
