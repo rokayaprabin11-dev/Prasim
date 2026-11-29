@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# original, unprocessed image exports (kept locally, not committed)
+/images/_originals/

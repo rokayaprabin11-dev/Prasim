@@ -6,8 +6,7 @@ import Image from "next/image";
 // placeholder box with the expected filename (CLAUDE.md section 5).
 //
 // Paths come from IMAGE_PROMPTS.md (".webp"). If only a ".png" with the same
-// name exists, that file is used for now.
-// TODO(Prabin): convert hero PNGs to WebP (quality ~80, under ~300 KB).
+// name exists, that file is used as a fallback.
 
 const publicDir = path.join(process.cwd(), "public");
 

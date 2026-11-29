@@ -91,11 +91,13 @@ export const aboutPage = {
     ],
     action: { label: "Partner With Us", href: "/contact" },
     image: {
-      // TODO(Prabin): best option is a real photo of you at your desk (see IMAGE_PROMPTS.md slot 9).
+      // This is currently the AI-generated stand-in (IMAGE_PROMPTS.md slot 9), not you.
+      // TODO(Prabin): replace with a real photo of you at your desk, then change the alt
+      // text to name you and set the caption to "Prabin Rokaya, founder and full-stack developer".
       src: "/images/sections/about-founder.webp",
-      alt: "Prabin Rokaya, founder of Prasim Tech, working at his desk",
+      alt: "A developer in a navy polo shirt working on a laptop at a bright desk",
     },
-    caption: "Prabin Rokaya, founder and full-stack developer",
+    caption: null as string | null,
   },
   testimonialsEyebrow: "What Our Clients Say",
   cta: {
@@ -247,7 +249,7 @@ export const notFoundPage = {
     servicesTitle: "Explore Our Services:",
   },
   image: {
-    src: "/images/404-robot.png",
+    src: "/images/404-robot.webp",
     alt: "A sad little robot sitting next to a sign that says Oops!",
   },
 };

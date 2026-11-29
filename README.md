@@ -72,7 +72,7 @@ the expected filename, so the layout never breaks.
   Extra case-study screenshots go in each project's `screenshots` list.
 - **Client logos:** only real logos, used with permission, at `public/images/clients/<slug>.webp`,
   referenced from the testimonial's `logo` field. Without a logo the company name is shown as text.
-- **404 robot:** `public/images/404-robot.png`.
+- **404 robot:** `public/images/404-robot.webp` (WebP keeps the transparent background).
 
 Built in code, so there are no image files to add for these: the CTA banner background, the
 laptop and phone frames around screenshots, the logo mark (`components/brand/LogoMark.tsx`) and the

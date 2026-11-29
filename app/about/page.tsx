@@ -104,7 +104,9 @@ export default function AboutPage() {
               sizes="(min-width: 1024px) 700px, 100vw"
               className="rounded-3xl shadow-lg"
             />
-            <figcaption className="mt-3 text-center text-sm text-neutral-600">{why.caption}</figcaption>
+            {why.caption && (
+              <figcaption className="mt-3 text-center text-sm text-neutral-600">{why.caption}</figcaption>
+            )}
           </figure>
         </Container>
       </section>
