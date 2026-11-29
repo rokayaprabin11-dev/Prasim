@@ -44,6 +44,7 @@ function readPost(file: string): Post {
   const slug = file.replace(/\.md$/, "");
 
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) fail(file, "file name must be lowercase-with-dashes.md");
+  if (slug === "page") fail(file, '"page" is reserved for /blog/page/2, /blog/page/3 …');
   for (const field of ["title", "description", "date", "category"] as const) {
     if (typeof data[field] !== "string" && !(field === "date" && data[field] instanceof Date)) {
       fail(file, `missing "${field}" in the front matter`);
@@ -91,13 +92,24 @@ export function getPost(slug: string): Post | undefined {
   return getPosts().find((p) => p.slug === slug);
 }
 
-const months = [
-  "January", "February", "March", "April", "May", "June",
-  "July", "August", "September", "October", "November", "December",
-];
+const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-/** "2026-11-29" → "29 November 2026" (string maths: no Date at render time). */
+/** "2026-11-29" → "Nov 29, 2026" (as in the blog mockup; string maths, no Date at render time). */
 export function formatDate(iso: string): string {
   const [y, m, d] = iso.split("-").map(Number);
-  return `${d} ${months[m - 1]} ${y}`;
+  return `${months[m - 1]} ${String(d).padStart(2, "0")}, ${y}`;
+}
+
+/** Posts per listing page (/blog, /blog/page/2, …). */
+export const POSTS_PER_PAGE = 6;
+
+export function getPageCount(): number {
+  return Math.max(1, Math.ceil(getPosts().length / POSTS_PER_PAGE));
+}
+
+/** Posts for listing page n (1-based), or null if that page doesn't exist. */
+export function getPostsPage(n: number): Post[] | null {
+  const posts = getPosts();
+  if (!Number.isInteger(n) || n < 1 || n > getPageCount() || posts.length === 0) return null;
+  return posts.slice((n - 1) * POSTS_PER_PAGE, n * POSTS_PER_PAGE);
 }

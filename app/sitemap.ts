@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { projects } from "@/content/projects";
 import { publishedTestimonials } from "@/content/testimonials";
-import { getPosts } from "@/lib/blog";
+import { getPageCount, getPosts } from "@/lib/blog";
 import { site } from "@/content/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -32,6 +32,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     posts.length > 0
       ? [
           { url: url("/blog"), changeFrequency: "weekly", priority: 0.7 },
+          ...Array.from({ length: getPageCount() - 1 }, (_, i) => ({
+            url: url(`/blog/page/${i + 2}`),
+            changeFrequency: "weekly" as const,
+            priority: 0.4,
+          })),
           ...posts.map((p) => ({
             url: url(`/blog/${p.slug}`),
             lastModified: p.updated ?? p.date,

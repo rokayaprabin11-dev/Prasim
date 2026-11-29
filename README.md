@@ -27,6 +27,7 @@ npm run lint
 |---|---|---|
 | `RESEND_API_KEY` | Yes | API key from [resend.com](https://resend.com/api-keys) |
 | `CONTACT_TO_EMAIL` | Yes | The inbox that receives contact form messages |
+| `RESEND_SEGMENT_ID` | No | Resend segment for the blog newsletter (Resend → Audience → Segments). The newsletter box on `/blog` only appears once this is set; until then the CTA banner shows instead. |
 | `CONTACT_FROM_EMAIL` | No | Verified sender, e.g. `Prasim Tech <website@prasimtech.com>`. Leave empty to use Resend's test sender, which only delivers to your own Resend account email. Verify the domain in Resend before launch. |
 
 Without the two required variables the form still renders. Submitting it shows a friendly error
@@ -82,6 +83,7 @@ draft: true               # drafts only show in `npm run dev`
 Write the article here. Start sections with `##` (the title is already the page heading).
 ```
 
+- The listing shows 6 posts per page; `/blog/page/2` and so on appear automatically.
 - Set `draft: false` to publish. The Blog link appears in the header and footer, and the post
   is added to the sitemap, as soon as at least one post is published. Until then `/blog` is a 404.
 - `content/blog/website-launch-checklist.md` is an example draft. Edit it in your own words or delete it.

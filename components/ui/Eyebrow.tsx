@@ -7,19 +7,26 @@ export function EyebrowLines({
   children,
   as: Tag = "p",
   id,
+  align = "center",
   className = "",
 }: {
   children: ReactNode;
   /** Use "h2" when the label is the section heading. */
   as?: "p" | "h2";
   id?: string;
+  /** "start": one line before the text, left aligned (blog hero). */
+  align?: "center" | "start";
   className?: string;
 }) {
+  const start = align === "start";
   return (
-    <Tag id={id} className={`flex items-center justify-center gap-3 text-sm font-semibold text-accent-text sm:text-base ${className}`}>
+    <Tag
+      id={id}
+      className={`flex items-center gap-3 text-sm font-semibold text-accent-text sm:text-base ${start ? "justify-start" : "justify-center"} ${className}`}
+    >
       <span aria-hidden="true" className="h-0.5 w-10 rounded-full bg-brand sm:w-16" />
       {children}
-      <span aria-hidden="true" className="h-0.5 w-10 rounded-full bg-brand sm:w-16" />
+      {!start && <span aria-hidden="true" className="h-0.5 w-10 rounded-full bg-brand sm:w-16" />}
     </Tag>
   );
 }

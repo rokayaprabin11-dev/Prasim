@@ -20,7 +20,7 @@ SEO-ready production site that matches the mockups closely.
 | Testimonials | `design/testimonials.png` | `/testimonials` |
 | Contact | `design/contact.png` | `/contact` |
 | 404 | `design/404.png` | `app/not-found.tsx` |
-| Blog | none (follows the inner-page style) | `/blog` (+ `/blog/[slug]`), posts in `content/blog/*.md`, hidden until one is published |
+| Blog | `design/Prasim Tech Blog Insights.png` (mobile) | `/blog` (+ `/blog/[slug]`), posts in `content/blog/*.md`, hidden until one is published |
 
 Open each PNG before building that page. Match layout, spacing, hierarchy, colors
 and component styles. **Do not copy text from the mockups blindly**. Section 6

@@ -182,10 +182,10 @@ async function PostPageContent({ params }: { params: PageProps<"/blog/[slug]">["
       {more.length > 0 && (
         <section aria-labelledby="more-title" className="py-8" data-reveal>
           <Container>
-            <h2 id="more-title" className="text-2xl font-bold text-secondary-900">
+            <h2 id="more-title" className="mx-auto max-w-6xl text-2xl font-bold text-secondary-900">
               {t.moreHeading}
             </h2>
-            <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mx-auto mt-6 max-w-6xl space-y-5">
               {more.map((p) => (
                 <li key={p.slug}>
                   <PostCard post={p} readMore={blogPage.readMore} minRead={blogPage.minRead} />

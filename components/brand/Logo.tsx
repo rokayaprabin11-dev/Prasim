@@ -29,7 +29,7 @@ export function Logo({ inverse = false, className = "", onNavigate }: Props) {
         <span
           aria-hidden="true"
           className={`mt-1 text-[0.7rem] font-semibold tracking-wide xl:text-[0.8rem] ${
-            inverse ? "text-white" : "text-secondary-900"
+            inverse ? "text-white" : "hidden text-secondary-900 sm:block"
           }`}
         >
           {site.taglineParts.join(" • ")}
