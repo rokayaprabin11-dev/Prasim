@@ -16,16 +16,21 @@ export type Service = {
   features: string[];
   /** Ready-made illustration (see CLAUDE.md section 5). */
   image: { src: string; alt: string };
+  /** "Related reading" on the Services page: blog post slugs and a case study slug. */
+  related: { posts: string[]; caseStudy: string };
+  /** Blog/project category that maps to this service. */
+  category: "Web Development" | "SEO & Digital Marketing" | "Custom Software" | "Mobile Apps";
 };
 
 export const services: Service[] = [
   {
     slug: "web-development",
+    category: "Web Development",
+    related: { posts: ["website-cost-nepal", "facebook-page-vs-website-nepal"], caseStudy: "lk-engineering" },
     title: "Web Development",
     shortTitle: "Web Development",
     icon: "web",
-    summary:
-      "Business and corporate websites, custom web applications, booking systems and dashboards.",
+    summary: "Business and corporate websites, custom web applications, booking systems and dashboards.",
     headline: "Modern & Scalable Web Solutions",
     description:
       "From business websites to complex web applications, we build fast, secure and easy-to-use solutions tailored to your needs.",
@@ -42,20 +47,16 @@ export const services: Service[] = [
   },
   {
     slug: "seo",
+    category: "SEO & Digital Marketing",
+    related: { posts: ["local-seo-kailali"], caseStudy: "yeti-home-construction" },
     title: "SEO & Digital Marketing",
     shortTitle: "SEO & Digital Marketing",
     icon: "seo",
-    summary:
-      "Get found on Google with technical SEO, Google Business Profile, local SEO and link building.",
+    summary: "Get found on Google with technical SEO, Google Business Profile, local SEO and link building.",
     headline: "Get Found. Grow Faster.",
     description:
       "Improve your search rankings and reach more customers with technical SEO, local SEO and link building.",
-    features: [
-      "Technical SEO",
-      "Google Business Profile",
-      "Local SEO",
-      "Link building",
-    ],
+    features: ["Technical SEO", "Google Business Profile", "Local SEO", "Link building"],
     image: {
       src: "/images/services/seo.svg",
       alt: "Illustration of a search bar next to a rising bar chart and a magnifying glass",
@@ -63,6 +64,8 @@ export const services: Service[] = [
   },
   {
     slug: "custom-software",
+    category: "Custom Software",
+    related: { posts: ["school-management-software-nepal"], caseStudy: "mikey-ems" },
     title: "Custom Software Development",
     shortTitle: "Custom Software",
     icon: "software",
@@ -84,19 +87,15 @@ export const services: Service[] = [
   },
   {
     slug: "mobile-apps",
+    category: "Mobile Apps",
+    related: { posts: ["mobile-app-development-nepal"], caseStudy: "sampada" },
     title: "Mobile App Development",
     shortTitle: "Mobile Apps",
     icon: "mobile",
     summary: "Android and iOS apps built with Flutter, from one codebase.",
     headline: "Your Ideas. On Every Device.",
-    description:
-      "Mobile apps for Android and iOS built with Flutter, connected to your existing systems.",
-    features: [
-      "Android and iOS apps",
-      "Cross-platform Flutter apps",
-      "API integration",
-      "Ongoing support",
-    ],
+    description: "Mobile apps for Android and iOS built with Flutter, connected to your existing systems.",
+    features: ["Android and iOS apps", "Cross-platform Flutter apps", "API integration", "Ongoing support"],
     image: {
       src: "/images/services/mobile-apps.svg",
       alt: "Illustration of two smartphones showing app screens",
@@ -110,3 +109,8 @@ export const processSteps = [
   { title: "Develop & Test", text: "We build and thoroughly test your solution." },
   { title: "Launch & Support", text: "We deploy and provide ongoing support." },
 ];
+
+/** The service that matches a blog/project category (for "Related services"). */
+export function serviceForCategory(category: string): Service | undefined {
+  return services.find((s) => s.category === category);
+}

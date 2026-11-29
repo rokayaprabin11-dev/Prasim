@@ -6,6 +6,7 @@ import { WhyChoose } from "@/components/home/WhyChoose";
 import { ProjectsPreview } from "@/components/home/ProjectsPreview";
 import { TestimonialsPreview } from "@/components/testimonials/TestimonialsPreview";
 import { CtaBanner } from "@/components/layout/CtaBanner";
+import { LatestPosts } from "@/components/home/LatestPosts";
 import { home } from "@/content/home";
 import { pageMetadata } from "@/lib/metadata";
 import { OrganizationJsonLd } from "@/components/seo/JsonLd";
@@ -27,6 +28,7 @@ export default function HomePage() {
       <WhyChoose />
       <ProjectsPreview />
       <TestimonialsPreview eyebrow={home.testimonials.eyebrow} />
+      <LatestPosts />
       <CtaBanner {...home.cta} />
     </>
   );

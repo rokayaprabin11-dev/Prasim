@@ -18,6 +18,8 @@ export const servicesPage = {
   },
   /** Button on each service row; links to the contact form with the service preselected. */
   askLabel: "Ask About This Service",
+  relatedLabel: "Related reading",
+  caseStudyLabel: "Case study",
   process: {
     eyebrow: "Our Process",
     heading: "Simple Steps. Powerful Results.",
@@ -196,7 +198,11 @@ export const blogPage = {
     by: "By",
     published: "Published",
     updated: "Updated",
-    moreHeading: "More Articles",
+    moreHeading: "Related Articles",
+    relatedService: "Related service",
+    relatedServiceText: "Want help with this? Here's how Prasim Tech can do it for you.",
+    relatedServiceLink: "See the service",
+    quote: "Get a free quote",
   },
   cta: {
     title: "Need Help With Your Website?",

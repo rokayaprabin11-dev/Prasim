@@ -1,7 +1,17 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { pageMetadata } from "@/lib/metadata";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
-import { ArrowRight, CircleCheck, CodeXml, Lightbulb, MessageSquareText, Rocket } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  CircleCheck,
+  CodeXml,
+  FolderOpen,
+  Lightbulb,
+  MessageSquareText,
+  Rocket,
+} from "lucide-react";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import { EyebrowLines } from "@/components/ui/Eyebrow";
@@ -11,6 +21,8 @@ import { CtaBanner } from "@/components/layout/CtaBanner";
 import { ServiceIcon } from "@/components/services/ServiceIcon";
 import { processSteps, services } from "@/content/services";
 import { servicesPage } from "@/content/pages";
+import { projects } from "@/content/projects";
+import { getPosts } from "@/lib/blog";
 
 export const metadata: Metadata = pageMetadata({
   title: servicesPage.meta.title,
@@ -22,6 +34,7 @@ export const metadata: Metadata = pageMetadata({
 const stepIcons = [MessageSquareText, Lightbulb, CodeXml, Rocket];
 
 export default function ServicesPage() {
+  const posts = getPosts().filter((p) => !p.draft);
   return (
     <>
       <BreadcrumbJsonLd items={[{ name: "Services", path: "/services" }]} />
@@ -84,10 +97,16 @@ export default function ServicesPage() {
                       </li>
                     ))}
                   </ul>
+                  <RelatedReading
+                    posts={service.related.posts.flatMap((slug) => posts.filter((p) => p.slug === slug))}
+                    caseStudy={projects.find((p) => p.slug === service.related.caseStudy)}
+                  />
                   <div className={`mt-5 ${imageFirst ? "lg:hidden" : ""}`}>{button}</div>
                 </div>
                 {imageFirst && (
-                  <div className="hidden self-stretch border-l border-neutral-200 pl-10 lg:flex lg:items-center">{button}</div>
+                  <div className="hidden self-stretch border-l border-neutral-200 pl-10 lg:flex lg:items-center">
+                    {button}
+                  </div>
                 )}
               </article>
             );
@@ -131,5 +150,44 @@ export default function ServicesPage() {
 
       <CtaBanner {...servicesPage.cta} />
     </>
+  );
+}
+
+function RelatedReading({
+  posts,
+  caseStudy,
+}: {
+  posts: { slug: string; title: string; seoTitle?: string }[];
+  caseStudy?: { slug: string; title: string };
+}) {
+  if (posts.length === 0 && !caseStudy) return null;
+  return (
+    <div className="mt-4 text-[0.95rem]">
+      <p className="font-semibold text-secondary-900">{servicesPage.relatedLabel}:</p>
+      <ul className="mt-1 space-y-1">
+        {posts.map((p) => (
+          <li key={p.slug} className="flex items-start gap-2">
+            <BookOpen aria-hidden="true" className="mt-1 size-4 shrink-0 text-accent-text" />
+            <Link
+              href={`/blog/${p.slug}`}
+              className="font-semibold text-accent-text underline underline-offset-4 hover:no-underline"
+            >
+              {p.seoTitle ?? p.title}
+            </Link>
+          </li>
+        ))}
+        {caseStudy && (
+          <li className="flex items-start gap-2">
+            <FolderOpen aria-hidden="true" className="mt-1 size-4 shrink-0 text-accent-text" />
+            <Link
+              href={`/projects/${caseStudy.slug}`}
+              className="font-semibold text-accent-text underline underline-offset-4 hover:no-underline"
+            >
+              {servicesPage.caseStudyLabel}: {caseStudy.title}
+            </Link>
+          </li>
+        )}
+      </ul>
+    </div>
   );
 }

@@ -12,6 +12,8 @@ import { SmartImage } from "@/components/ui/SmartImage";
 import { CtaBanner } from "@/components/layout/CtaBanner";
 import { PostCard } from "@/components/blog/PostCard";
 import { blogPage } from "@/content/pages";
+import { serviceForCategory } from "@/content/services";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 import { site } from "@/content/site";
 import { formatDate, getPost, getPosts } from "@/lib/blog";
 
@@ -67,9 +69,12 @@ async function PostPageContent({ params }: { params: PageProps<"/blog/[slug]">["
   if (!post) notFound();
 
   const t = blogPage.post;
-  const more = getPosts()
-    .filter((p) => p.slug !== post.slug)
-    .slice(0, 3);
+  const others = getPosts().filter((p) => p.slug !== post.slug && (!p.draft || post.draft));
+  const more = [
+    ...others.filter((p) => p.category === post.category),
+    ...others.filter((p) => p.category !== post.category),
+  ].slice(0, 2);
+  const service = serviceForCategory(post.category);
   const url = new URL(`/blog/${post.slug}`, site.url).toString();
 
   return (
@@ -183,6 +188,25 @@ async function PostPageContent({ params }: { params: PageProps<"/blog/[slug]">["
                   </li>
                 ))}
               </ul>
+            )}
+
+            {service && (
+              <aside
+                aria-labelledby="related-service-title"
+                className="mt-10 rounded-3xl bg-linear-to-r from-primary-50 to-primary-100 p-6 sm:p-8"
+              >
+                <p className="text-sm font-semibold text-accent-text">{t.relatedService}</p>
+                <h2 id="related-service-title" className="mt-1 text-2xl font-bold text-secondary-900">
+                  {service.title}
+                </h2>
+                <p className="mt-2 font-medium text-neutral-800">{t.relatedServiceText}</p>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <ButtonLink href={`/services#${service.slug}`} variant="navy">
+                    {t.relatedServiceLink}
+                  </ButtonLink>
+                  <ButtonLink href={`/contact?service=${service.slug}#contact-form`}>{t.quote}</ButtonLink>
+                </div>
+              </aside>
             )}
           </div>
         </Container>

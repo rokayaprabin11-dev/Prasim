@@ -82,6 +82,12 @@ export const home = {
     cta: { label: "View All Projects", href: "/projects" },
   },
 
+  blog: {
+    eyebrow: "From the Blog",
+    heading: "Latest from the Blog",
+    cta: { label: "View All Articles", href: "/blog" },
+  },
+
   testimonials: {
     eyebrow: "What Our Clients Say",
   },
